@@ -1,0 +1,9 @@
+# P05 | Development protocol v1
+
+Base 3ff307b382e77ac8560343f1e912b4d8fb8dc870. P04 ledger checks 51992530991 and 51992531072 passed. Freeze before P05 scoring. This is exploratory. Both P02 cases and prior outcomes are already known. Never optimize against these scores.
+
+Use only the two pinned development observations d14 and d22. Run twice in manifest order on CPU sequentially. Each arm has two read-only pod queries (list, optional describe), up to one structured Qwen call with the P02 hashes, context 2048, seed 17, temperature 0, 96 generated tokens and 90 s timeout. Compare fixed list/describe plus model against cost-aware choice plus the same model with and without evidence gating. Share identical inferences within each pair to isolate gating, account for full logical token cost and label reused timing. Include deterministic fixed rule, topology and generic signature arms. Model output cannot create evidence. Preserve every failure and count abstentions as wrong. No evaluator feedback until all predictions are sealed. Report official JRA, ECR, RAR, invalid actions, cost and coverage per case. Two repeats check stability only.
+
+Use synthetic independent calibration and validation splits, include an unknown and missing observations. Report Brier score and coverage. Weight each read at one unit plus estimated relative latency (list 0, detail 1). One model call reserved separately, identical caps across policies. Compare equal costs as a sensitivity check. Stop on conflicting evidence or incomplete verification.
+
+Existing CP1 upstream ReAct is a separate two-step reference with different context and tools. No inference of comparative efficacy from it. Reserve the matched upstream 20-step study for P07 following docs/benchmark-protocol.md. Freeze the disjoint manifest, cost weights, prompts, evaluator and model hashes before any confirmatory run. Preserve the test split. No novelty or superiority claim.
