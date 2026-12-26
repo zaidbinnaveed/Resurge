@@ -1,3 +1,3 @@
 # Handoff
 
-P00 through P04 accepted. P05 PR 5 awaits owner review. Verify exact authorized head, merge, main CI and ledger before acceptance or P06. Preserve both unsuccessful development comparisons, the reserved data split and backend sign-off gate.
+P00 through P05 accepted as engineering milestones. Verify ledger publication before P06. No BEDI output authorizes remediation. Before P07 freeze, require diverse development-only cases, competing causes, independent evidence, stronger calibration and matched budgets. Retain negative comparisons, reserved data isolation and the frontend gate.

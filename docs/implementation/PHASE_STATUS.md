@@ -9,12 +9,18 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P02](phases/P02-replay.md) | ACCEPTED |
 | [P03](phases/P03-lab.md) | ACCEPTED |
 | [P04](phases/P04-detection.md) | ACCEPTED |
-| [P05](phases/P05-bedi.md) | PUBLISHED_PENDING_REVIEW |
+| [P05](phases/P05-bedi.md) | ACCEPTED |
 | P06 | NOT_STARTED |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P05 engineering acceptance | 2026-12-27 Karachi
+
+Owner authorized PR 5 at 6e17c9e2ca0b8373b9634c953255de541ff5439a. Checks 51994633293 and 51994633283 passed immediately before guarded merge. Verified [main 2a99546fb5b7ff4348eaa1586ce501446d83d467](https://github.com/zaidbinnaveed/Resurge/commit/2a99546fb5b7ff4348eaa1586ce501446d83d467) with parents 3ff307b382e77ac8560343f1e912b4d8fb8dc870 and approved head, identical tree e60689317d68ba374ebbcd96063603800ef0adde. Supersedes pending review below.
+
+[Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51995285283) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51995285352) passed. Linux 65 tests in 9.93 s, two HTTP 403 denials, grounded abstention, escalation, recovery, restore comparison, cleanup and clean 45-package audit. Windows 65 tests in 16.57 s, eight scorer controls, lint, formatting and types passed. See artifacts/p05-merge.xml. Both CPU replays escalated again with missing_mechanism, JRA zero and ECR 0/1 respectively. [Negative results](diagnostics/P05-summary.md) stand. Scientific hypothesis unproven.
 
 ## P05 published for review
 
