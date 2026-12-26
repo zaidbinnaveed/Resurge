@@ -6,7 +6,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 |---|---|
 | [P00](phases/P00-bootstrap.md) | ACCEPTED |
 | [P01](phases/P01-backend-foundation.md) | ACCEPTED |
-| [P02](phases/P02-replay.md) | PUBLISHED_PENDING_REVIEW |
+| [P02](phases/P02-replay.md) | ACCEPTED |
 | P03 | NOT_STARTED |
 | P04 | NOT_STARTED |
 | P05 | NOT_STARTED |
@@ -27,4 +27,11 @@ Resume P02 after ledger checks. Real inference and benchmark evaluation remain u
 
 ## P02 branch evidence
 
-[PR 2](https://github.com/zaidbinnaveed/Resurge/pull/2) targets main. Local and remote source 304dd4dfb0f656238ff54d33894d55dd3e87013c matched. [Hosted branch CI](https://github.com/zaidbinnaveed/Resurge/actions/runs/51953367856) passed on Linux Python 3.12.3 with PostgreSQL 17 Compose, 37 bootstrap checks, 25 tests in 2.31 s, CLI smoke, restore comparison, cleanup and dependency audit. See [local evidence](diagnostics/P02-summary.md) for Windows, PostgreSQL 16.2, actual offline inference and scoring. Review and authorized main integration remain pending.
+[PR 2](https://github.com/zaidbinnaveed/Resurge/pull/2) targets main. Local and remote source 304dd4dfb0f656238ff54d33894d55dd3e87013c matched. [Hosted branch CI](https://github.com/zaidbinnaveed/Resurge/actions/runs/51953367856) passed on Linux Python 3.12.3 with PostgreSQL 17 Compose, 37 bootstrap checks, 25 tests in 2.31 s, CLI smoke, restore comparison, cleanup and dependency audit. See [local evidence](diagnostics/P02-summary.md) for Windows, PostgreSQL 16.2, actual offline inference and scoring. See the acceptance record below.
+
+## P02 accepted on 2026-12-26
+
+Owner authorized [PR 2](https://github.com/zaidbinnaveed/Resurge/pull/2) at guarded head 6178483ad459e59d6725a516e7ce6421ab4fc33a. Verified merge [855d536ea249f6b5c7d632f06b88079691d2dc85](https://github.com/zaidbinnaveed/Resurge/commit/855d536ea249f6b5c7d632f06b88079691d2dc85), identical source tree c497bdb7f77c5d1f0ecf7c333ab8c320b9cd930d. This supersedes pending review notes.
+
+- Windows, Python 3.12.16, PostgreSQL 16.2. Bootstrap 37 passed in 2 s, pytest 25 passed in 8.09 s, lint, formatting, types and CLI passed. Eight scorer controls passed. Two fresh CPU replays matched each other and the earlier trace hashes. d14 took 3.220 and 3.026 s, d22 took 2.983 and 2.957 s. Both missed joint diagnosis. Earlier latencies and two exhausted ReAct budgets remain in [the unchanged report](diagnostics/P02-summary.md). The development manifest byte digest changed solely through Git CRLF to LF normalization, verified by reproducing the earlier hash and comparing parsed content. Local evidence in artifacts/p02-merge.xml and artifacts/verify-c2674562e18a4957b9579c7965c4802a.json.
+- Hosted Linux, PostgreSQL 17 Compose. [Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51954316852) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51954316793) succeeded. 25 passed in 2.56 s with CLI, restore and teardown. Zero skipped or failed tests. No hosted model run.
