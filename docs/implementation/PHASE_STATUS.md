@@ -9,12 +9,16 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P02](phases/P02-replay.md) | ACCEPTED |
 | [P03](phases/P03-lab.md) | ACCEPTED |
 | [P04](phases/P04-detection.md) | ACCEPTED |
-| [P05](phases/P05-bedi.md) | IN_PROGRESS |
+| [P05](phases/P05-bedi.md) | PUBLISHED_PENDING_REVIEW |
 | P06 | NOT_STARTED |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P05 published for review
+
+[PR 5](https://github.com/zaidbinnaveed/Resurge/pull/5) targets main. Local and remote source 7dcded4e0dd953d6f52b4d317202f00a9b7a9d80 matched. [Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51994166900) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51994166958) succeeded. See [negative development results](diagnostics/P05-summary.md) and [ADR 6](../adr/0006-bedi.md). Await owner authorization before merging.
 
 ## P04 accepted on 2026-12-26 UTC
 

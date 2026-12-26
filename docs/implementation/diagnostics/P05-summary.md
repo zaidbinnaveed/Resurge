@@ -1,5 +1,11 @@
 # P05 | Development diagnostics
 
+## Hosted cumulative integration
+
+[Linux job](https://github.com/zaidbinnaveed/Resurge/actions/runs/51994166958/job/160759065013) on 7dcded4 passed 65 tests in 8.66 s, CLI, migration, restore comparison and dependency audit (45 packages, no known findings). Cross-namespace GET and ConfigMap POST denied with HTTP 403. Three 503 responses produced two alerts and one incident. One gateway read linked two references. Audit readback confirmed missing_mechanism. P03 escalated with zero findings and the restored control returned five receipts and one finding. Node snapshot 20.83% CPU and 1.553 GiB RAM. Kind node and Compose resources removed.
+
+The hosted reader uses a static topology and a single candidate. It never calls the model or scorer. The separate Windows path uses pinned observations and the local model. Neither path establishes live root cause accuracy. The proposed method remains exploratory. Revisit the cause taxonomy, independent evidence sources and action reliability on additional development data before freezing any confirmatory study.
+
 ## Negative result
 
 Protocol bf3cbb3 preceded P05 scoring. P02 had already exposed these two development outcomes. Fixed structured Qwen, deterministic status, graph rank, generic signature lookup, cost-aware ungated Qwen and BEDI v1 all scored JRA, component and fault accuracy zero on both cases in both repeats. ECR 0 on d14 and 1 on d22. Zero repeated or invalid calls. Each returned one answer after two reads (three scored steps). The deterministic arms reuse the same two reads, consume no model tokens and differ only in interpretation on these cases. Graph and list identify the same sole abnormal pod. These are weak ablations of search. No reserved evaluation.
