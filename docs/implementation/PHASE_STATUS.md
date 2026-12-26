@@ -10,11 +10,19 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P03](phases/P03-lab.md) | ACCEPTED |
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
-| [P06](phases/P06-broker.md) | PUBLISHED_PENDING_REVIEW |
+| [P06](phases/P06-broker.md) | ACCEPTED |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P06 engineering acceptance | 2026-12-27 Karachi
+
+Owner authorized [PR 6](https://github.com/zaidbinnaveed/Resurge/pull/6) at 1135b94b5945c89fb63f3b7dca9b45bb77c01023. Checks 51997884296 and 51997884389 passed immediately before the guarded merge. Verified [main 3d880eadb0f0a78dd0d2e7ea289912660c47e502](https://github.com/zaidbinnaveed/Resurge/commit/3d880eadb0f0a78dd0d2e7ea289912660c47e502) with parents 7d22074bf1daba297d350e74a746dd53cc8c1cd8 and approved head, identical tree 50ebcd913b00df7f3196fe4e6f5bcdff7bededeb. This supersedes the pending note below.
+
+[Main bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51998715644) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51998715608) passed. Linux 95 tests in 9.69 s. Three verified disposable recoveries took 17.117, 17.136 and 17.125 s. The forced rejection escalated after 17.143 s despite restored receipts. Four revision substitutions denied, stop blocked redispatch, cleanup and 45-package audit passed. Only the authorized fixture triggered restoration. All four BEDI abstentions remained separate.
+
+Windows 95 tests in 33.77 s (artifacts/p06-merge.xml), eight scorer controls, lint, formatting and strict typing passed. Both CPU replays escalated again with zero joint accuracy. Prior [limitations and failed attempts](diagnostics/P06-summary.md) remain unchanged. Stop at P06.
 
 ## P06 published for review
 
