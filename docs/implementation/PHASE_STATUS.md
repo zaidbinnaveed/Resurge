@@ -6,7 +6,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 |---|---|
 | [P00](phases/P00-bootstrap.md) | ACCEPTED |
 | [P01](phases/P01-backend-foundation.md) | ACCEPTED |
-| P02 | NOT_STARTED |
+| [P02](phases/P02-replay.md) | LOCAL_VALIDATED |
 | P03 | NOT_STARTED |
 | P04 | NOT_STARTED |
 | P05 | NOT_STARTED |

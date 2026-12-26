@@ -1,0 +1,10 @@
+{
+  "harness/context.py": "e25e76a2a3beb4d705998a8fdfad65c74e666c3f83e0fa96a7d3bd47192c7f30",
+  "harness/harness.py": "041fdecd2ebad778a8abb4d3ef16fb59c0a33b9e93970243918a7adbaf082be9",
+  "harness/hooks.py": "73faddcc045a82a37fefc9c6e02d7d6aa2616aec37d6ae15e1d6a70dd374c037",
+  "harness/system_prompt.md": "3fec3f28f64653986d8537758ffe4a6e5555bfb40c2565b7ff3932b37f11d95f",
+  "runtime/contracts.py": "1f5935fe6e0e19c1c0d4541349696432b7f2235bd1f036c44284cbec5b5445ac",
+  "runtime/core.py": "c0270384c0fd5d513ceadef924bdec61cbb84ace904ba6c4f2a80d9998e7989e",
+  "tools/cloudops.py": "96f0c6bc5c47a52b3d6c270d017d49acd6da33e603712739c7ed96bf9409bffa",
+  "tools/snapshot.py": "9a1178a2e49c2154a7595e219c549edb6870b0896eb0989d53cd5ef38d70f06b"
+}

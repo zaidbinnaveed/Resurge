@@ -135,7 +135,7 @@ def create_app(engine: Engine | None = None) -> FastAPI:
                 db.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one_or_none()
-                != "002"
+                != "003"
             ):
                 raise HTTPException(503)
             db.execute(text("SELECT id FROM jobs LIMIT 0"))

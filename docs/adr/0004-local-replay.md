@@ -1,0 +1,22 @@
+# ADR 4 | CPU development replay
+
+Use the [official skill-free harness and evaluator](https://github.com/LLM4Ops/Cloud-OpsBench/tree/a38ef39616e1d1dfaa497948eb140ce5d58223cc/agents/cloudops_agent) and [Qwen3-0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a) under the upstream MIT and Apache 2.0 terms respectively. Check terms again before any redistribution. No weights, source archives, raw observations or labels are published. This repository revision is the sampled implementation. Exact identity with paper v3 is unproven.
+
+## Scope and data boundary
+
+Freeze the development split in research/manifests/development.json. Sort each system/category by SHA-256 of resurge-dev-v1/system/category/numericID and take the first two. This yields 24 development cases from 12 strata. Only d14 and d22 are smoke inputs. Both are startup cases with the same public symptom. The remaining cases are reserved. No leakage-safe confirmatory subset or timing extrapolation can be inferred from these two. Before confirmatory work group variants by family and configuration in an independent selection process, exclude development groups and freeze the held-out manifest. Follow route B in the benchmark protocol. No full-set or superiority claims.
+
+Preparation runs separately. Verify source, cache and annotation digests against the pinned manifest. Give the agent only the cache for a selected case. Omit raw metadata, golden trajectories and process labels. Scoring uses a separate isolated Python interpreter with verified files copied into a temporary directory. Compare file-based official evaluation with the in-memory official primitives for every scored trace. Only metrics leave the evaluator. These are process and data-flow controls on a trusted workstation. They do not provide an OS security boundary against malicious local code. Use independently isolated evaluation storage for held-out work.
+
+## Two distinct experiments
+
+The integrated database path uses fixed GetResources and DescribeResource reads. It extracts bounded indicators, constrains one JSON prediction and persists its evidence hashes. A null snapshot keeps P01 fixture jobs separate. Non-null jobs require an explicit operator-controlled ID. Migration 003 refuses to discard replay history on downgrade. Heartbeats retain ownership during inference. Failure escalates without manufacturing evidence. An API diagnosis records a hypothesis, independent of scorer correctness.
+
+The upstream ReAct smoke uses the original harness, tool registry, parser, context and tool cache, with a local completion adapter replacing network transport. The prompt uses the namespace and public symptom only. No metadata file is required at runtime. Raw logs and source trees are absent. Tools requiring them may lack data. Prompt and output budgets differ from the integrated path. Do not compare accuracy between these runs. Both are development exercises. The 20-step matched study remains a separate gate.
+
+## Reproduction
+
+1. Use the pinned Windows x64 runtime zip and model in research/manifests/low-memory.json. Verify archive and model SHA-256 before extracting the archive under artifacts/llama and storing the model as artifacts/qwen.gguf. Install a supported Microsoft Visual C++ x64 runtime or supply signed redistributable files application-locally. Override RESURGE_BINARY and RESURGE_MODEL only with identical binaries. Keep a single worker and reserve OS headroom.
+2. Run uv sync --locked with Python 3.12. Set PYTHONPATH to src. From the project root run the environment Python on scripts/prepare_replay.py with curl available. This is the only network preparation step after obtaining dependencies and model assets. Stop on any integrity mismatch.
+3. With no database credentials run python scripts/react_smoke.py. For the integrated path configure the dedicated disposable development database and restricted environment from README, migrate to head and run python scripts/replay_smoke.py. Never supply production credentials. Each run writes a unique JSONL in ignored artifacts. Preserve failed records and do not substitute them with successful retries.
+4. Run bash scripts/check-p01.sh on Linux with Compose for the cumulative deterministic checks. Hosted PR checks do not download weights or run the local benchmark. Raw artifacts remain local. Stop the disposable database and release model processes after validation.

@@ -6,14 +6,16 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import ProgrammingError
 
+from resurge import replay_jobs
 from resurge.api import create_app
+from resurge.replay import ReplayError
 from resurge.storage import Conflict, database
 from resurge.worker import claim, commit_lease
 
@@ -225,3 +227,59 @@ def test_rollback_reservation(lab):
     assert client.post(path + "/diagnostic-runs", headers=headers).status_code == 409
     assert client.post(path + "/cancel", headers=headers).status_code == 200
     assert client.get(path).json()["state"] == "cancelled"
+
+
+def test_replay_fencing(lab, tmp_path):
+    client, engine = lab
+    path = create(client)
+    uid = UUID(path.rsplit("/", 1)[1])
+    with pytest.raises(Conflict):
+        replay_jobs.enqueue(engine, uid, "other", "d14")
+    job = replay_jobs.enqueue(engine, uid, os.environ["RESURGE_SCOPE"], "d14")
+    assert claim(engine, job=job) is None
+    lease = claim(engine, snapshot="d14", job=job)
+    assert lease
+    with pytest.raises(Conflict):
+        commit_lease(engine, lease)
+    with engine.begin() as db:
+        db.execute(
+            text("UPDATE jobs SET lease_until=now()-interval '1 minute' WHERE id=:id"),
+            {"id": job},
+        )
+    engine.dispose()
+    current = claim(engine, snapshot="d14", job=job)
+    assert current and current.generation == 2
+    with pytest.raises(Conflict):
+        commit_lease(engine, lease, failed=True)
+    with pytest.raises(ReplayError, match="unavailable"):
+        replay_jobs.execute(engine, current, tmp_path, tmp_path, tmp_path)
+    assert client.get(path).json()["state"] == "escalated"
+    assert client.get(path + "/evidence").json() == []
+
+
+@pytest.mark.parametrize("code", ["invalid_output", "timeout", "budget"])
+def test_replay_model_failure(lab, tmp_path, monkeypatch, code):
+    client, engine = lab
+    path = create(client)
+    uid = UUID(path.rsplit("/", 1)[1])
+    job = replay_jobs.enqueue(engine, uid, os.environ["RESURGE_SCOPE"], "d22")
+    lease = claim(engine, snapshot="d22", job=job)
+    assert lease
+
+    class Fixture:
+        def prompt(self):
+            return "local fixture"
+
+    def fail(*args):
+        raise ReplayError(code)
+
+    monkeypatch.setattr(replay_jobs, "Snapshot", lambda *_: Fixture())
+    monkeypatch.setattr(replay_jobs, "infer", fail)
+    with pytest.raises(ReplayError, match=code):
+        replay_jobs.execute(engine, lease, tmp_path, tmp_path, tmp_path)
+    assert client.get("/v1/diagnostic-runs/" + str(job)).json()["status"] == "failed"
+    assert client.get(path + "/evidence").json() == []
+    assert [row["event"] for row in client.get(path + "/audit").json()][-2:] == [
+        "insufficient_evidence",
+        "escalated",
+    ]
