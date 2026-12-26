@@ -1,0 +1,7 @@
+# ADR 3a | Development replay
+
+Use a single configured scope per development database with separate random operator and auditor bearer credentials. Bind only to loopback and disable interactive docs. Store fingerprints instead of raw alerts. An identical idempotency key and payload returns the original identifier. A new key for the same scoped fingerprint conflicts. Use distinct occurrence fingerprints for recurring alerts. List cursors are increasing identities. No external exposure, multi-tenant isolation or account management is provided.
+
+Use synchronous SQLAlchemy transactions with PostgreSQL row locks, database clock deadlines and skip-locked claiming. Existing jobs lock before incidents. Job creation holds the incident while inserting a new job. Completion and cancellation serialize and the transaction rolls back on invalid transitions. Each reclaim rotates the owner and increments generation. Expiry after three attempts escalates the incident. The one-shot fixture completes in one lease. Later long-running adapters must heartbeat while working.
+
+The migration owner is distinct from resurge_app. The application role cannot update or delete audit records. State integrity depends on the trusted coordinator and its DB credential. No model or user controls SQL. Unknown live writes require reconciliation before cancellation. Operational transitions are contract tests only. Do not connect this fixture to a real cluster.
