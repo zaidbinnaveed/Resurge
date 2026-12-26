@@ -13,6 +13,12 @@ bash scripts/verify.sh
 
 The check compares the working tree to the index, validates repository hygiene and writes local evidence under artifacts/. Failure returns nonzero. Inspect the named check, fix the cause, stage reviewed files and rerun. No services start or require cleanup. Keep raw reports private.
 
+## P03 disposable lab
+
+Use a clean published commit on an isolated Linux x86-64 runner with Docker Compose, kubectl, Git, curl, OpenSSL, uv 0.14.0 and free loopback ports 55432, 8000 and 19090. Run `bash scripts/check-p01.sh --lab` at the root. It executes the cumulative tests, then creates a single-node kind cluster with its own context and pulls the same revision through Argo CD. Internet access is required for public images, upstream manifests and Git. Expect a synthetic success, a rejected direct payment path, an unavailable service with escalation and a successful transaction after sync. Failed checks return nonzero. The exit handler deletes the named disposable cluster and Compose volumes. Inspect failed cleanup on isolated runners before reuse.
+
+See [lab design and permissions](docs/adr/0005-lab.md). On LOW_MEMORY Windows use the locked environment and disposable PostgreSQL to run `python -m pytest -W error` with the P01 runtime environment. Reserve the full cluster test for GitHub Actions when Docker or memory is insufficient.
+
 ## CI policy
 
 Require bootstrap on each pull request and main push. Review workflow changes independently. Hosted checks use a read-only token without persistent credentials or deployment access. Retain this suite as new suites arrive. Verify exact main SHA and green checks before advancement. Branch rule configuration remains unverified.

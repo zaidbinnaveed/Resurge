@@ -5,3 +5,5 @@ P00 introduces local repository checks, CI configuration and engineering drafts.
 P01 introduces v1 replay contracts, migrations 001 and 002, a restricted local client, transactional job leasing, synthetic evidence, tests and a Compose verification workflow.
 
 P02 adds optional operator-driven snapshot jobs and local CPU inference. Migration 003 adds a nullable snapshot selector. Existing synthetic jobs retain their original API and NULL selector. Rollback requires archiving any populated replay database before downgrade. Docker CI retains P00 and P01 tests and adds replay regression cases.
+
+P03 adds migration 004, tagged observation jobs, a disposable commerce lab, OpenTelemetry and Prometheus signals, and GitOps reconciliation checks. Existing API and replay contracts remain in force.

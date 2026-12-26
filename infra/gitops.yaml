@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: {name: lab, namespace: argocd}
+spec:
+  sourceRepos: ["https://github.com/zaidbinnaveed/Resurge.git"]
+  destinations:
+  - {server: "https://kubernetes.default.svc", namespace: resurge-lab}
+  namespaceResourceWhitelist:
+  - {group: apps, kind: Deployment}
+  - {group: "", kind: Service}
+  - {group: "", kind: ServiceAccount}
+  - {group: networking.k8s.io, kind: NetworkPolicy}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: lab, namespace: argocd}
+spec:
+  project: lab
+  source:
+    repoURL: https://github.com/zaidbinnaveed/Resurge.git
+    path: infra/apps
+    targetRevision: REVISION
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: resurge-lab
+  syncPolicy:
+    automated: {prune: true, selfHeal: false}
+    retry: {limit: 3}

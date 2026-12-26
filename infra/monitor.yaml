@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: scrape, namespace: resurge-monitor}
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 3s
+      scrape_timeout: 2s
+    storage:
+      exemplars:
+        max_exemplars: 256
+    scrape_configs:
+      - job_name: synthetic
+        sample_limit: 100
+        body_size_limit: 128KB
+        static_configs:
+        - targets:
+          - gateway.resurge-lab.svc:8080
+          - checkout.resurge-lab.svc:8080
+          - payment.resurge-lab.svc:8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, namespace: resurge-monitor}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: prometheus}
+  template:
+    metadata:
+      labels: {app: prometheus}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 65534
+        runAsNonRoot: true
+        fsGroup: 65534
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: prometheus
+        image: quay.io/prometheus/prometheus:v3.17.0
+        args:
+        - --config.file=/config/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        - --storage.tsdb.retention.time=30m
+        - --storage.tsdb.retention.size=100MB
+        - --enable-feature=exemplar-storage
+        - --query.max-concurrency=2
+        ports: [{containerPort: 9090}]
+        readinessProbe:
+          httpGet: {path: /-/ready, port: 9090}
+        resources:
+          requests: {cpu: 50m, memory: 96Mi}
+          limits: {cpu: 500m, memory: 384Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: ["ALL"]}
+        volumeMounts:
+        - {name: config, mountPath: /config, readOnly: true}
+        - {name: data, mountPath: /prometheus}
+      volumes:
+      - name: config
+        configMap: {name: scrape}
+      - name: data
+        emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: monitor, namespace: resurge-monitor}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: resurge-lab}
+    ports: [{protocol: TCP, port: 8080}]
+  - to:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: kube-system}
+      podSelector:
+        matchLabels: {k8s-app: kube-dns}
+    ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]

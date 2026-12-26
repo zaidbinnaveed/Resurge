@@ -99,7 +99,9 @@ def commit_lease(
                 "id": uuid4(),
                 "incident": incident,
                 "run": lease.job,
-                "source": "cloudops-dev-v1" if lease.snapshot else "fake-v1",
+                "source": "observe-v1"
+                if lease.snapshot == "observe-v1"
+                else ("cloudops-dev-v1" if lease.snapshot else "fake-v1"),
                 "summary": evidence or "Synthetic checkout fixture reports a timeout",
             },
         )

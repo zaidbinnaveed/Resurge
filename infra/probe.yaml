@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: MODE, namespace: resurge-lab}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 45
+  template:
+    metadata:
+      labels: {app: probe}
+    spec:
+      serviceAccountName: probe
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: probe
+        image: resurge-lab:local
+        imagePullPolicy: Never
+        command: ["/opt/app/.venv/bin/python", "-IBu", "lab/probe.py", "MODE"]
+        resources:
+          requests: {cpu: 20m, memory: 24Mi}
+          limits: {cpu: 200m, memory: 64Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: ["ALL"]}
