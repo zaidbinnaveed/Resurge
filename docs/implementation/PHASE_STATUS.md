@@ -7,7 +7,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P00](phases/P00-bootstrap.md) | ACCEPTED |
 | [P01](phases/P01-backend-foundation.md) | ACCEPTED |
 | [P02](phases/P02-replay.md) | ACCEPTED |
-| P03 | NOT_STARTED |
+| [P03](phases/P03-lab.md) | PUBLISHED_PENDING_REVIEW |
 | P04 | NOT_STARTED |
 | P05 | NOT_STARTED |
 | P06 | NOT_STARTED |

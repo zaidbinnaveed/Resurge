@@ -1,0 +1,8 @@
+**
+!lab/
+lab/*
+!lab/app.py
+!lab/probe.py
+!lab/Dockerfile
+!pyproject.toml
+!uv.lock

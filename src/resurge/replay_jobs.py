@@ -38,7 +38,7 @@ def enqueue(engine: Engine, incident: UUID, scope: str, case: str) -> UUID:
 def execute(
     engine: Engine, lease: Lease, root: Path, binary: Path, model: Path
 ) -> tuple[Inference, dict[str, object]]:
-    if not lease.snapshot:
+    if not lease.snapshot or lease.snapshot not in NS:
         raise Conflict
     try:
         snapshot = Snapshot(lease.snapshot, root)
