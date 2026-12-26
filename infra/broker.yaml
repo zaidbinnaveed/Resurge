@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: resurge-stage
+  labels: {pod-security.kubernetes.io/enforce: restricted}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: deny, namespace: resurge-stage}
+spec: {podSelector: {}, policyTypes: [Ingress, Egress]}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: preflight, namespace: resurge-stage}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: preflight, namespace: resurge-stage}
+rules:
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: preflight, namespace: resurge-stage}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: preflight}
+subjects:
+- {kind: ServiceAccount, namespace: resurge-stage, name: preflight}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: lab-sync, namespace: resurge-stage}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: payment-inspect, namespace: resurge-lab}
+rules:
+- apiGroups: [""]
+  resources: ["services"]
+  resourceNames: ["payment"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: payment-inspect, namespace: resurge-lab}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: payment-inspect}
+subjects:
+- {kind: ServiceAccount, namespace: resurge-stage, name: lab-sync}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: lab-sync, namespace: argocd}
+rules:
+- apiGroups: ["argoproj.io"]
+  resources: ["applications"]
+  resourceNames: ["lab"]
+  verbs: ["get", "patch"]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: resurge-sync}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["argoproj.io"]
+      apiVersions: ["v1alpha1"]
+      operations: ["UPDATE"]
+      resources: ["applications"]
+  matchConditions:
+  - name: executor
+    expression: "request.userInfo.username == 'system:serviceaccount:resurge-stage:lab-sync'"
+  validations:
+  - expression: >-
+      request.namespace == 'argocd' && object.metadata.name == 'lab' &&
+      object.spec == oldObject.spec && !has(oldObject.operation) &&
+      object.operation == {'sync': {'revision': 'REVISION', 'resources': [{'group': '', 'kind': 'Service', 'name': 'payment', 'namespace': 'resurge-lab'}]}} &&
+      object.spec.source.targetRevision == 'REVISION'
+    message: resurge-pinned-payment-only
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: resurge-sync}
+spec:
+  policyName: resurge-sync
+  validationActions: [Deny]

@@ -27,6 +27,10 @@ cleanup() {
   set +e
   if [[ -n $forward ]]; then kill "$forward"; wait "$forward"; fi
   if [[ $created == yes && $name =~ ^resurge-[a-f0-9]{12}$ ]]; then
+    if [[ -f $work/ledger.db ]]; then
+      broker stop || result=1
+      revoke_sync || result=1
+    fi
     if ((result!=0)); then
       k get pods -A
       k -n argocd get events --sort-by=.metadata.creationTimestamp | tail -20
@@ -46,7 +50,7 @@ cleanup() {
     [[ ! -s $work/remaining ]] || result=1
   fi
   # Only secret files created under this run's private directory.
-  for file in config reader; do
+  for file in config reader sync stage issuer grant; do
     if [[ -f $work/$file ]]; then : > "$work/$file" || result=1; fi
   done
   exit "$result"
@@ -139,13 +143,23 @@ for i in {1..30}; do
 done
 kill -0 "$forward"
 probe() {
-  sed "s/MODE/$1/g" infra/probe.yaml | k create -f -
-  k -n resurge-lab wait --for=condition=complete "job/$1" --timeout=60s
-  k -n resurge-lab logs "job/$1" > "$work/output"
+  local job="$1-$trial"
+  sed -e "s/name: MODE/name: $job/" -e "s/MODE/$1/g" infra/probe.yaml | k create -f -
+  k -n resurge-lab wait --for=condition=complete "job/$job" --timeout=60s
+  k -n resurge-lab logs "job/$job" > "$work/output"
   if [[ $1 != unavailable ]]; then grep -q '^direct payment blocked$' "$work/output"; fi
-  grep '^{' "$work/output" | KUBECONFIG="$LAB_READER" .venv/bin/python scripts/observe_lab.py "$1"
+  grep '^{' "$work/output" > "$work/$1"
+  KUBECONFIG="$LAB_READER" .venv/bin/python scripts/observe_lab.py "$1" < "$work/$1"
 }
+source scripts/broker_lab.sh
+prepare_broker
+for trial in 1 2 3 4; do
+policy=receipt-v1
+if [[ $trial == 4 ]]; then policy=reject-control-v1; fi
+echo "P06 trial $trial $policy"
 probe healthy
+k -n resurge-lab get service payment -o json > "$work/before"
+k -n argocd get application lab -o json > "$work/initial"
 # Controlled isolation by the lab operator only. Argo restores the tracked selector.
 k -n resurge-lab patch service payment --type=merge -p '{"spec":{"selector":{"app":"absent"}}}'
 k -n resurge-lab wait --for=jsonpath='{.spec.selector.app}'=absent service/payment --timeout=15s
@@ -155,11 +169,17 @@ for i in {1..20}; do
 done
 [[ -z $(k -n resurge-lab get endpointslices -l kubernetes.io/service-name=payment -o jsonpath='{.items[*].endpoints[*].addresses}') ]]
 probe unavailable
-k -n argocd patch application lab --type merge -p "{\"operation\":{\"sync\":{\"revision\":\"$revision\"}}}"
+k -n resurge-lab get service payment -o json > "$work/drift"
+k -n argocd get application lab -o json > "$work/current"
+dispatch_sync "$policy"
 k -n resurge-lab wait --for=jsonpath='{.spec.selector.app}'=payment service/payment --timeout=120s --request-timeout=150s
 wait_app
 k -n resurge-lab wait --for=jsonpath='{.endpoints[0].conditions.ready}'=true endpointslices -l kubernetes.io/service-name=payment --timeout=30s
 probe restored
+k -n resurge-lab get service payment -o json > "$work/after"
+k -n argocd get application lab -o json > "$work/final"
+broker verify
+done
 k -n resurge-lab get jobs
 docker stats --no-stream "$name-control-plane"
 free -m
