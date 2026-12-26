@@ -1,4 +1,5 @@
 import json
+import socket
 import threading
 from contextlib import ExitStack
 from http.client import HTTPConnection
@@ -54,6 +55,17 @@ def lab_stack():
             target = server.server_address
             servers[service] = server
         yield servers, logs
+
+
+def test_idle_client_does_not_block_readiness(lab_stack):
+    server = lab_stack[0]["payment"]
+    with socket.create_connection(server.server_address, timeout=1):
+        client = HTTPConnection(*server.server_address, timeout=1)
+        try:
+            client.request("GET", "/ready")
+            assert client.getresponse().read() == b'{"ready":true}'
+        finally:
+            client.close()
 
 
 def test_disconnect_counted_without_traceback(lab_stack, monkeypatch, capsys):

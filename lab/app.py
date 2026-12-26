@@ -1,10 +1,11 @@
-"""Single-worker synthetic transaction service. No external payment endpoint."""
+"""Bounded synthetic transaction service. No external payment endpoint."""
 
 import json
 import os
+import threading
 import time
 from http.client import HTTPConnection, HTTPException
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
@@ -76,7 +77,25 @@ def create(service, listen, *, write=emit, downstream=None):
         registry=registry,
     )
 
-    class Server(HTTPServer):
+    class Server(ThreadingHTTPServer):
+        slots = threading.BoundedSemaphore(4)
+
+        def process_request(self, request, client_address):
+            if not self.slots.acquire(blocking=False):
+                self.shutdown_request(request)
+                return
+            try:
+                super().process_request(request, client_address)
+            except Exception:
+                self.slots.release()
+                raise
+
+        def process_request_thread(self, request, client_address):
+            try:
+                super().process_request_thread(request, client_address)
+            finally:
+                self.slots.release()
+
         def finish_request(self, request, client_address):
             try:
                 super().finish_request(request, client_address)

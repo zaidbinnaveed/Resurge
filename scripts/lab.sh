@@ -153,10 +153,12 @@ for i in {1..20}; do
   if [[ -z $(k -n resurge-lab get endpointslices -l kubernetes.io/service-name=payment -o jsonpath='{.items[*].endpoints[*].addresses}') ]]; then break; fi
   sleep 1
 done
+[[ -z $(k -n resurge-lab get endpointslices -l kubernetes.io/service-name=payment -o jsonpath='{.items[*].endpoints[*].addresses}') ]]
 probe unavailable
 k -n argocd patch application lab --type merge -p "{\"operation\":{\"sync\":{\"revision\":\"$revision\"}}}"
 k -n resurge-lab wait --for=jsonpath='{.spec.selector.app}'=payment service/payment --timeout=120s --request-timeout=150s
 wait_app
+k -n resurge-lab wait --for=jsonpath='{.endpoints[0].conditions.ready}'=true endpointslices -l kubernetes.io/service-name=payment --timeout=30s
 probe restored
 k -n resurge-lab get jobs
 docker stats --no-stream "$name-control-plane"

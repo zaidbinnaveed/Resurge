@@ -21,7 +21,9 @@ def main(mode):
         finally:
             conn.close()
         if response.status != (200 if healthy else 503):
-            raise RuntimeError("unexpected service response")
+            raise RuntimeError(
+                f"{mode} transaction {_ + 1} returned HTTP {response.status}"
+            )
         expected = (
             {"approved": True, "cents": 1250, "currency": "TEST"} if healthy else None
         )
