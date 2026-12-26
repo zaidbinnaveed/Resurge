@@ -31,6 +31,11 @@ cleanup() {
       k get pods -A
       k -n argocd get application lab -o jsonpath='{.status.conditions}'
       k -n resurge-lab get events --sort-by=.metadata.creationTimestamp | tail -25
+      for mode in healthy unavailable restored; do
+        if k -n resurge-lab get "job/$mode" >/dev/null 2>&1; then
+          k -n resurge-lab logs "job/$mode" --tail=10
+        fi
+      done
     fi
     kind delete cluster --name "$name" || result=1
     remaining=$(kind get clusters) || result=1
@@ -113,18 +118,9 @@ unset credential
 read_as_observer() {
   kubectl --kubeconfig "$LAB_READER" --context reader --request-timeout=10s "$@"
 }
-deny() {
-  if read_as_observer "$@" > "$work/denied" 2>&1; then
-    echo "unexpected authorization" >&2
-    exit 1
-  fi
-  grep -q 'Forbidden' "$work/denied"
-  echo "Forbidden as expected: $*"
-}
 read_as_observer auth can-i get pods --subresource=log -n resurge-lab
 read_as_observer -n resurge-lab get pods -o name
-deny -n resurge-monitor get pods
-deny -n resurge-lab create configmap forbidden --from-literal=probe=denied
+.venv/bin/python scripts/check_reader.py
 [[ $(k -n resurge-lab get configmap forbidden --ignore-not-found -o name) == "" ]]
 
 k -n resurge-monitor port-forward --address=127.0.0.1 deployment/prometheus 19090:9090 > "$work/port" 2>&1 &
