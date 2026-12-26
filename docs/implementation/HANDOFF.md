@@ -1,3 +1,3 @@
 # Handoff
 
-P00 through P05 accepted as engineering milestones. Verify ledger publication before P06. No BEDI output authorizes remediation. Before P07 freeze, require diverse development-only cases, competing causes, independent evidence, stronger calibration and matched budgets. Retain negative comparisons, reserved data isolation and the frontend gate.
+P00 through P05 accepted as engineering milestones. P06 PR 6 awaits owner review, guarded merge and main verification. No BEDI output authorizes remediation. Before P07 freeze, require diverse development-only cases, competing causes, independent evidence, stronger calibration and matched budgets beyond synthetic controls. Retain negative comparisons, reserved data isolation and the frontend gate.

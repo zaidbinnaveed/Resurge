@@ -1,5 +1,7 @@
 # Changes
 
+P06 adds a disposable payment drift broker, scoped selective Argo sync, independent verification, emergency stop and isolated rollback tests. No public API or persistent application schema changes. Synthetic BEDI stress tests show sensitivity to propagation assumptions.
+
 P05 adds the BEDI development policy, paired offline runs, evidence checks and a scoped lab audit event. No public API or schema change. Joint accuracy remains zero on the two development cases.
 
 P04 adds bounded nearest-neighbor scoring, grouped evaluation against two conventional rules, isolated reset tests and repeated alert delivery in the disposable lab. No persistent schema or public API change.
