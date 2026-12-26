@@ -1,7 +1,7 @@
 name: backend
 on:
   push:
-    branches: [main, phase/p01-backend-foundation]
+    branches: [main, phase/p01-backend-foundation, phase/p02-replay]
   pull_request:
 permissions:
   contents: read
@@ -18,3 +18,4 @@ jobs:
           version: "0.14.0"
           enable-cache: false
       - run: bash scripts/check-p01.sh
+      - run: uv audit --locked

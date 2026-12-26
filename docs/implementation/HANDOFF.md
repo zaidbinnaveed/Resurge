@@ -1,3 +1,3 @@
 # Handoff
 
-P00 accepted. P01 has passed branch CI. Check the P01 pull request, required reviews and exact main SHA after authorized merge. Verify post-merge bootstrap and backend checks before accepting. Keep P02 and frontend gated. Use README for isolated reproduction.
+P00 and P01 accepted. Resume from the P02 ledger and diagnostics. Keep actual CPU runs distinct from hosted database checks. Verify the reviewed SHA, owner authorization, merged main and post-merge CI before P03. Preserve the reserved data split and the backend sign-off gate.

@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 bash scripts/verify.sh
 uv sync --locked --python 3.12
+uv pip check
 export PYTHONPATH=src
 uv run --locked ruff format --check src tests scripts migrations
 uv run --locked ruff check src tests scripts migrations
@@ -24,6 +25,7 @@ psql_db() {
 printf "CREATE ROLE resurge_app LOGIN PASSWORD '%s';\n" "$runtime" | psql_db resurge
 export RESURGE_DB="postgresql+psycopg://postgres:$RESURGE_OWNER_PASSWORD@127.0.0.1:55432/resurge"
 uv run --locked alembic upgrade 001
+uv run --locked alembic upgrade 002
 uv run --locked alembic upgrade head
 uv run --locked alembic downgrade base
 uv run --locked alembic upgrade head

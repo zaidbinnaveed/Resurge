@@ -14,16 +14,22 @@ class Lease:
     job: UUID
     owner: UUID
     generation: int
+    snapshot: str | None = None
 
 
-def claim(engine: Engine) -> Lease | None:
+def claim(
+    engine: Engine, *, snapshot: str | None = None, job: UUID | None = None
+) -> Lease | None:
     with engine.begin() as db:
         row = db.execute(
             text("""
             SELECT id,incident,generation FROM jobs
-            WHERE status='queued' OR (status='running' AND lease_until<=clock_timestamp())
+            WHERE snapshot IS NOT DISTINCT FROM CAST(:snapshot AS text)
+            AND (CAST(:job AS uuid) IS NULL OR id=:job)
+            AND (status='queued' OR (status='running' AND lease_until<=clock_timestamp()))
             ORDER BY created_at,id LIMIT 1 FOR UPDATE SKIP LOCKED
-        """)
+            """),
+            {"snapshot": snapshot, "job": job},
         ).one_or_none()
         if row is None:
             return None
@@ -44,15 +50,25 @@ def claim(engine: Engine) -> Lease | None:
         """),
             {"id": row.id, "owner": owner},
         )
-        return Lease(row.id, owner, row.generation + 1)
+        return Lease(row.id, owner, row.generation + 1, snapshot)
 
 
-def commit_lease(engine: Engine, lease: Lease, *, heartbeat: bool = False) -> None:
+def commit_lease(
+    engine: Engine,
+    lease: Lease,
+    *,
+    heartbeat: bool = False,
+    evidence: str | None = None,
+    failed: bool = False,
+) -> None:
+    if not heartbeat and not failed and bool(evidence) != bool(lease.snapshot):
+        raise Conflict
     with engine.begin() as db:
         incident = db.execute(
             text("""
             UPDATE jobs SET status=:status, lease_until=clock_timestamp()+interval '30 seconds'
             WHERE id=:id AND owner=:owner AND generation=:generation
+            AND snapshot IS NOT DISTINCT FROM CAST(:snapshot AS text)
             AND status='running' AND lease_until>clock_timestamp()
             RETURNING incident
         """),
@@ -60,19 +76,32 @@ def commit_lease(engine: Engine, lease: Lease, *, heartbeat: bool = False) -> No
                 "id": lease.job,
                 "owner": lease.owner,
                 "generation": lease.generation,
-                "status": "running" if heartbeat else "completed",
+                "snapshot": lease.snapshot,
+                "status": "running"
+                if heartbeat
+                else ("failed" if failed else "completed"),
             },
         ).scalar_one_or_none()
         if incident is None:
             raise Conflict
         if heartbeat:
             return
+        if failed:
+            transition(db, incident, "worker", State.INSUFFICIENT_EVIDENCE)
+            transition(db, incident, "worker", State.ESCALATED)
+            return
         db.execute(
             text("""
             INSERT INTO evidence(id,incident,run,source,summary)
-            VALUES (:id,:incident,:run,'fake-v1','Synthetic checkout fixture reports a timeout')
+            VALUES (:id,:incident,:run,:source,:summary)
         """),
-            {"id": uuid4(), "incident": incident, "run": lease.job},
+            {
+                "id": uuid4(),
+                "incident": incident,
+                "run": lease.job,
+                "source": "cloudops-dev-v1" if lease.snapshot else "fake-v1",
+                "summary": evidence or "Synthetic checkout fixture reports a timeout",
+            },
         )
         transition(db, incident, "worker", State.DIAGNOSED)
 
