@@ -6,12 +6,14 @@ import subprocess
 import sys
 import time
 from http.client import HTTPConnection
+from pathlib import Path
 from urllib.parse import urlencode
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from fastapi.testclient import TestClient
 
 from resurge.api import create_app
+from resurge.detection import Stream, load
 from resurge.storage import database
 from resurge.telemetry import MAX_BYTES, NAMESPACE, SERVICES, Incomplete, observe
 
@@ -99,6 +101,17 @@ def main(mode):
     probe = json.load(sys.stdin)
     assert probe["mode"] == mode
     trace = probe["trace"]
+    digest = "9ed26b78df3cad58a1816239285c5ed72a427b89a3073c2e2bb745c35d05b26c"
+    detector = Stream(
+        load(Path(f"artifacts/p04-model-{digest}.json").read_bytes(), digest)
+    )
+    alerts = []
+    for seq, (code, ms) in enumerate(probe["samples"]):
+        point = (float(code >= 500), ms, float(ms > 250))
+        if detector.alert(seq, point, 0, time.monotonic() + 1):
+            alerts.append(seq)
+    print("P04 probe", mode, probe["samples"], "alerts", alerts)
+    assert alerts == ([1, 2] if mode == "unavailable" else [])
     if mode != "unavailable":
         check_metrics(trace)
     engine = database()
@@ -111,13 +124,19 @@ def main(mode):
         )
         denied = client.get("/v1/incidents", headers={"X-Scope": "unrelated"})
         assert denied.status_code == 403
-        response = client.post(
-            "/v1/incidents",
-            headers={"Idempotency-Key": uuid4().hex},
-            json={"fingerprint": uuid4().hex, "severity": 1},
-        )
-        response.raise_for_status()
-        uid = UUID(response.json()["id"])
+        # Healthy P03 observations are explicit operator controls.
+        key = ("gateway-" if alerts else "control-") + trace
+        ids = set()
+        for _ in alerts or [None]:
+            response = client.post(
+                "/v1/incidents",
+                headers={"Idempotency-Key": key},
+                json={"fingerprint": key, "severity": 1},
+            )
+            response.raise_for_status()
+            ids.add(UUID(response.json()["id"]))
+        assert len(ids) == 1
+        uid = ids.pop()
         try:
             observe(engine, uid, NAMESPACE, PodLogs(), trace)
         except Incomplete as error:
