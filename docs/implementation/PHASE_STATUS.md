@@ -10,11 +10,15 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P03](phases/P03-lab.md) | ACCEPTED |
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
-| [P06](phases/P06-broker.md) | IN_PROGRESS |
+| [P06](phases/P06-broker.md) | PUBLISHED_PENDING_REVIEW |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P06 published for review
+
+[PR 6](https://github.com/zaidbinnaveed/Resurge/pull/6) targets main. First verified live source a917cb2e794bc9cc209ecf29eae6cf1ffe863ecc, [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51997102327) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51997102339). [ADR 7](../adr/0007-lab-broker.md) and [diagnostics](diagnostics/P06-summary.md) describe the trust boundary, failed integration and research limitations. Final head checks and separate merge authorization required.
 
 ## P05 engineering acceptance | 2026-12-27 Karachi
 

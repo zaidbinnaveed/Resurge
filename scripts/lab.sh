@@ -37,7 +37,7 @@ cleanup() {
       k -n resurge-monitor get events --sort-by=.metadata.creationTimestamp | tail -12
       k -n argocd get application lab -o jsonpath='{.status.conditions}'
       k -n resurge-lab get events --sort-by=.metadata.creationTimestamp | tail -25
-      for mode in healthy unavailable restored; do
+      for mode in healthy-${trial:-1} unavailable-${trial:-1} restored-${trial:-1}; do
         if k -n resurge-lab get "job/$mode" >/dev/null 2>&1; then
           k -n resurge-lab logs "job/$mode" --tail=10
         fi
@@ -56,6 +56,7 @@ cleanup() {
   exit "$result"
 }
 trap cleanup EXIT
+trap 'exit 130' INT TERM
 fetch https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 kind aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
 chmod 700 "$work/kind"
 fetch https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml calico.yaml 3368e62807b949438842e31f46c9b6df741731b4c755d0a622dd062b2cb20495
@@ -161,6 +162,7 @@ probe healthy
 k -n resurge-lab get service payment -o json > "$work/before"
 k -n argocd get application lab -o json > "$work/initial"
 # Controlled isolation by the lab operator only. Argo restores the tracked selector.
+started=$(date +%s%3N)
 k -n resurge-lab patch service payment --type=merge -p '{"spec":{"selector":{"app":"absent"}}}'
 k -n resurge-lab wait --for=jsonpath='{.spec.selector.app}'=absent service/payment --timeout=15s
 for i in {1..20}; do
@@ -169,6 +171,7 @@ for i in {1..20}; do
 done
 [[ -z $(k -n resurge-lab get endpointslices -l kubernetes.io/service-name=payment -o jsonpath='{.items[*].endpoints[*].addresses}') ]]
 probe unavailable
+detected=$(date +%s%3N)
 k -n resurge-lab get service payment -o json > "$work/drift"
 k -n argocd get application lab -o json > "$work/current"
 dispatch_sync "$policy"
@@ -179,7 +182,15 @@ probe restored
 k -n resurge-lab get service payment -o json > "$work/after"
 k -n argocd get application lab -o json > "$work/final"
 broker verify
+echo "P06 trial=$trial detection_pipeline_ms=$((detected-started)) end_to_end_ms=$(($(date +%s%3N)-started))"
 done
+broker stop
+if broker execute > "$work/stopped-check" 2>&1; then
+  echo "unexpected dispatch after stop" >&2
+  exit 1
+fi
+grep -q 'Denied: stopped' "$work/stopped-check"
+echo "P06 stop blocked redispatch after role revocation"
 k -n resurge-lab get jobs
 docker stats --no-stream "$name-control-plane"
 free -m

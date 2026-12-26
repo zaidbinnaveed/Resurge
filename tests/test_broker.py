@@ -104,18 +104,27 @@ def test_race_fencing_and_replay(setup, monkeypatch):
     assert j.reserve(other, sign(other, k), k) == 2
 
 
-@pytest.mark.parametrize("state", ["reserved", "executing", "verifying"])
+@pytest.mark.parametrize(
+    "state", ["reserved", "executing", "verifying", "rollback_pending"]
+)
 def test_crash_restart_locks(setup, state):
     j, p, k = setup
     n = j.reserve(p, sign(p, k), k)
     if state != "reserved":
         j.advance(n, p.digest, "reserved", "executing")
-    if state == "verifying":
+    if state in ("verifying", "rollback_pending"):
         j.advance(n, p.digest, "executing", "verifying")
+    if state == "rollback_pending":
+        j.advance(n, p.digest, "verifying", "rollback_pending")
     restarted = Journal(j.path)
     with pytest.raises(Denied):
         restarted.reserve(p, sign(p, k), k)
     assert restarted.stop() == state
+    assert restarted.stop() == (
+        "unknown" if state in ("executing", "rollback_pending") else "escalated"
+    )
+    with pytest.raises(Denied):
+        restarted.finish(p, n, True)
 
 
 def test_uncertain_write(setup):

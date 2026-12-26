@@ -124,6 +124,7 @@ def execute(journal, p):
     app_version = []
 
     def check():
+        require(read("proposal") == p.model_dump())
         require(propose(p.cluster, p.revision, p.verifier).evidence == p.evidence)
         app = kubectl("argocd", "get", "application", "lab")
         svc = kubectl(p.scope, "get", "service", "payment")
@@ -181,11 +182,14 @@ def verify(journal, p):
         app = read("final")
         require(inspect(svc, app, p.revision, "payment") == (p.uid, p.app_uid))
         require(svc["spec"] == read("before")["spec"])
+        require(svc["metadata"]["resourceVersion"] != p.version)
         require(
             window("restored", "restored")
             not in (window("healthy", "healthy"), window("unavailable", "unavailable"))
         )
         require(app["status"]["operationState"]["phase"] == "Succeeded")
+        require(app["status"]["operationState"]["syncResult"]["revision"] == p.revision)
+        require(propose(p.cluster, p.revision, p.verifier).evidence == p.evidence)
         ready = True
     finally:
         result = journal.finish(p, read("fence"), ready)

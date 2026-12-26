@@ -71,8 +71,25 @@ class Journal:
         with self.tx() as db:
             db.execute("INSERT INTO stopped VALUES (1)")
             row = db.execute(
-                "SELECT state FROM runs ORDER BY fence DESC LIMIT 1"
+                "SELECT state,fence FROM runs ORDER BY fence DESC LIMIT 1"
             ).fetchone()
+            if row and row[0] in (
+                "reserved",
+                "executing",
+                "verifying",
+                "rollback_pending",
+            ):
+                state = (
+                    "unknown"
+                    if row[0] in ("executing", "rollback_pending")
+                    else "escalated"
+                )
+                now = time.time()
+                db.execute(
+                    "UPDATE runs SET state=?,changed=? WHERE fence=?",
+                    (state, now, row[1]),
+                )
+                db.execute("INSERT INTO events VALUES (?,?,?)", (row[1], state, now))
             return str(row[0]) if row else "idle"
 
     def reserve(self, p: Proposal, approval: str, key: bytes) -> int:
