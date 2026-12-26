@@ -1,3 +1,3 @@
 # Handoff
 
-Resume P00. Inspect status and fetch origin before editing. Repository author confirmed. Use provisional scope v1 and LOW_MEMORY. Future tooling is PENDING for the corresponding phases. Review staged patch, run README checks and record the tree. Only after validation publish to the verified empty main or reconcile new history first. Verify remote SHA and Actions, then update the ledger per section 18.
+P00 accepted. P01 has passed branch CI. Check the P01 pull request, required reviews and exact main SHA after authorized merge. Verify post-merge bootstrap and backend checks before accepting. Keep P02 and frontend gated. Use README for isolated reproduction.
