@@ -16,3 +16,11 @@ The check compares the working tree to the index, validates repository hygiene a
 ## CI policy
 
 Require bootstrap on each pull request and main push. Review workflow changes independently. Hosted checks use a read-only token without persistent credentials or deployment access. Retain this suite as new suites arrive. Verify exact main SHA and green checks before advancement. Branch rule configuration remains unverified.
+
+## P01 development replay
+
+Use Linux Bash, Git, uv 0.14.0, Python 3.12, OpenSSL, GNU utilities and Docker with Compose. Reserve loopback ports 55432 and 8000. In a clean checkout run `bash scripts/check-p01.sh`. This tests the locked environment and starts a disposable PostgreSQL 17 project with generated credentials. It migrates, tests, runs a real CLI smoke, checks a restore and removes its own Compose volumes on exit. A nonzero result blocks acceptance. Inspect the failed step before rerunning. Never point the destructive migration drill at a shared database.
+
+For an existing isolated development database provision a restricted login named resurge_app. Set RESURGE_DB to a postgresql+psycopg URL for the migration owner, run `uv run --locked alembic upgrade head`, then switch RESURGE_DB to the application login. Use separate random 32-byte hex credentials for RESURGE_OPERATOR and RESURGE_AUDITOR and a single lab name for RESURGE_SCOPE. Keep values out of Git and command history.
+
+With PYTHONPATH=src and the runtime environment exported, start `uv run --locked uvicorn resurge.api:create_app --factory --host 127.0.0.1 --no-access-log`. In another configured shell run `uv run --locked python -m resurge.cli create checkout-1 --key ingest-1`, then `uv run --locked python -m resurge.cli run UUID --key run-1` using the returned incident UUID. Run `uv run --locked python -m resurge.worker` once and inspect the same UUID with the CLI show, audit and evidence commands. Stop the API with Ctrl+C. All diagnosis evidence is synthetic.

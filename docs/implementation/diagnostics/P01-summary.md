@@ -1,0 +1,11 @@
+# P01 diagnostics | 2026-12-26
+
+LOW_MEMORY Windows host reported 2867828 KiB free at preflight. WSL returned installation help. No Docker engine, Python runtime or PostgreSQL service detected initially. Local ignored tooling includes checksum-checked uv 0.14.0, managed CPython 3.12.16, pgserver wheel containing PostgreSQL 16.2 and standalone Compose 5.8.1. Use the portable database only for synthetic isolated tests. It is an older supplemental test target. PostgreSQL 17 via Docker remains the intended integration target.
+
+Used loopback port 55329 with SCRAM, random credentials, 32 MiB shared buffers and 12 connections. Alembic applied 001. A custom-format pg_dump restored into a second database with matching counts of 9 incidents, 5 jobs, 3 evidence items and 26 audit rows at that checkpoint. Downgrade to base and reapply 001 succeeded in the restored copy. Applied 002 for readiness metadata on the original test instance.
+
+Initial diagnostics identified deprecated iterator parameterization, pytest cache directory permissions, a deprecated HTTP test client and lint errors. Used concrete test cases, a project artifacts cache, httpx2 and explicit type validation. Subsequent pytest run with warnings as errors passed 11 tests in 5.47 s. Ruff, strict mypy and real CLI smoke passed. Domain coverage was 46 statements and 14 branches with none missing. More tests added afterward. Machine evidence in artifacts/p01.xml refreshes on rerun.
+
+Compose config --quiet exited 0. Container execution NOT_RUN on this host. Hosted workflow, final SHA and acceptance pending.
+
+Final local source tree before this report update was 0622c288f838f522615eb7dec3a1a780d2ab0268. P00 passed 37 checks in 2 s. uv lock --check and uv pip check passed. Ruff format and lint passed for 12 files. mypy src passed 6 files. pytest -W error with branch coverage passed 13 tests, 0 skipped, 0 failed, in 5.98 s. CLI smoke passed. Exit 0. Clean staged export installed 39 locked packages offline, repeated the suite in 8.28 s and passed CLI smoke. Domain module coverage remained 100 percent. Revision 002 downgrade and reapply passed on an isolated copy. All five application table contents matched after a second backup and restore. See artifacts/clean/artifacts/p01.xml. Container execution is delegated to phase branch CI. Do not accept before main verification.
