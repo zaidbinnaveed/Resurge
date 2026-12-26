@@ -8,13 +8,19 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P01](phases/P01-backend-foundation.md) | ACCEPTED |
 | [P02](phases/P02-replay.md) | ACCEPTED |
 | [P03](phases/P03-lab.md) | ACCEPTED |
-| [P04](phases/P04-detection.md) | PUBLISHED_PENDING_REVIEW |
+| [P04](phases/P04-detection.md) | ACCEPTED |
 | P05 | NOT_STARTED |
 | P06 | NOT_STARTED |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P04 accepted on 2026-12-26 UTC
+
+Owner authorization supersedes the earlier pending note below. PR 4 checks 51991323270 and 51991323210 passed at guarded head d4f1e0a2639a86b63b9fa3f0ef36213bb6b3e2ce. Verified [merge 071683a6c8164b5c4adff2b1aadf28c94e50764a](https://github.com/zaidbinnaveed/Resurge/commit/071683a6c8164b5c4adff2b1aadf28c94e50764a) with parents d5818f82b2eaf2ccd1f10b6f70ed0028e52f5e15 and guarded head, identical tree f24a28bb8918151304cbf1963a968e63d45a76a0.
+
+[Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51992081231) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51992081184) passed. 61 tests in 10.00 s, two denied observer operations, one escalation, restored receipts, cleanup and clean 45-package audit. Retain all [iterations and limitations](diagnostics/P04-summary.md), including five missed pressure incidents and one synthetic false start. All methods tied on severe local fixtures. Only outage ran in kind.
 
 ## P04 published for review
 
