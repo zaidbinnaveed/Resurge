@@ -29,6 +29,8 @@ cleanup() {
   if [[ $created == yes && $name =~ ^resurge-[a-f0-9]{12}$ ]]; then
     if ((result!=0)); then
       k get pods -A
+      k -n argocd get events --sort-by=.metadata.creationTimestamp | tail -20
+      k -n resurge-monitor get events --sort-by=.metadata.creationTimestamp | tail -12
       k -n argocd get application lab -o jsonpath='{.status.conditions}'
       k -n resurge-lab get events --sort-by=.metadata.creationTimestamp | tail -25
       for mode in healthy unavailable restored; do
@@ -73,7 +75,12 @@ kind load docker-image resurge-lab:local --name "$name"
 k apply -f infra/bootstrap.yaml
 k apply -f infra/monitor.yaml
 k create namespace argocd
-k -n argocd apply --server-side -f "$work/argo.yaml"
+# Pin the official Redis 8.10.1-alpine index directly, avoiding the ECR mirror.
+redis=public.ecr.aws/docker/library/redis:8.10.1-alpine
+[[ $(grep -Fc "image: $redis" "$work/argo.yaml") == 1 ]]
+sed 's|image: public\.ecr\.aws/docker/library/redis:8\.10\.1-alpine$|image: docker.io/library/redis@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79|' "$work/argo.yaml" > "$work/core.yaml"
+grep -q 'image: docker.io/library/redis@sha256:' "$work/core.yaml"
+k -n argocd apply --server-side -f "$work/core.yaml"
 for resource in deployment/argocd-redis deployment/argocd-repo-server statefulset/argocd-application-controller; do
   k -n argocd rollout status "$resource" --timeout=240s --request-timeout=260s
 done
