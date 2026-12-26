@@ -8,13 +8,17 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P01](phases/P01-backend-foundation.md) | ACCEPTED |
 | [P02](phases/P02-replay.md) | ACCEPTED |
 | [P03](phases/P03-lab.md) | ACCEPTED |
-| [P04](phases/P04-detection.md) | IN_PROGRESS |
+| [P04](phases/P04-detection.md) | PUBLISHED_PENDING_REVIEW |
 | P05 | NOT_STARTED |
 | P06 | NOT_STARTED |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P04 published for review
+
+[PR 4](https://github.com/zaidbinnaveed/Resurge/pull/4) targets main. Local and remote source 1eeb16d7a7d3e8ea1081ac71a0d57c6b57c4a5d9 matched. [Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51990853132) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51990853078) succeeded. See [diagnostics](diagnostics/P04-summary.md). No merge authorization for P04.
 
 ## P03 accepted on 2026-12-26
 
