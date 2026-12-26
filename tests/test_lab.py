@@ -1,4 +1,5 @@
 import json
+import secrets
 import socket
 import threading
 import time
@@ -11,6 +12,7 @@ from fastapi.testclient import TestClient
 
 from lab.app import RECEIPT, create
 from resurge.api import create_app
+from resurge.broker import Denied, Journal, Proposal, rollback_grant, sign
 from resurge.detection import Stream
 from resurge.storage import database
 from resurge.telemetry import NAMESPACE, SERVICES, Incomplete, investigate, observe
@@ -130,6 +132,69 @@ def test_reset(lab_stack, monkeypatch, fault, repeat):
         ]
     assert not sample(4, 200)
     assert not sample(5, 200)
+
+
+@pytest.mark.parametrize("failure", ["none", "timeout", "still_unhealthy"])
+def test_independent_fixture_rollback(lab_stack, monkeypatch, tmp_path, failure):
+    servers, _ = lab_stack
+
+    def healthy():
+        code, body = get(servers["gateway"], "/transaction")
+        return code == 200 and json.loads(body)["receipt"] == RECEIPT
+
+    assert healthy()
+    handler = servers["payment"].RequestHandlerClass
+    baseline = handler.do_GET
+
+    def broken(self):
+        self.reply(503, b"{}")
+
+    now = int(time.time())
+    p = Proposal(
+        scenario="payment-selector-drift-v1",
+        cluster="resurge-000000000001",
+        scope="resurge-lab",
+        target="Service/payment",
+        action="sync-pinned-payment",
+        actor="lab-operator",
+        executor="lab-sync",
+        verifier="reject-control-v1",
+        revision="a" * 40,
+        uid=str(uuid4()),
+        app_uid=str(uuid4()),
+        version="1",
+        evidence="f" * 64,
+        issued=now,
+        expires=now + 120,
+    )
+    journal = Journal(tmp_path / "scratch")
+    key = secrets.token_bytes(32)
+    monkeypatch.setattr(handler, "do_GET", broken)
+    assert not healthy()
+    fence = journal.dispatch(p, sign(p, key), key, lambda: p, lambda: None)
+    assert not healthy()
+    attempts = []
+
+    def revert():
+        attempts.append(1)
+        if failure == "timeout":
+            raise TimeoutError
+        if failure == "none":
+            monkeypatch.setattr(handler, "do_GET", baseline)
+
+    with pytest.raises(Denied):
+        journal.rollback_fixture(p, fence, sign(p, key), key, revert, healthy)
+    grant = rollback_grant(p, fence, key)
+    if failure == "timeout":
+        with pytest.raises(TimeoutError):
+            journal.rollback_fixture(p, fence, grant, key, revert, healthy)
+    else:
+        journal.rollback_fixture(p, fence, grant, key, revert, healthy)
+    with pytest.raises(Denied):
+        journal.rollback_fixture(p, fence, grant, key, revert, healthy)
+    assert attempts == [1]
+    assert journal.stop() == ("rolled_back" if failure == "none" else "escalated")
+    assert healthy() == (failure == "none")
 
 
 def test_transaction(lab_stack):

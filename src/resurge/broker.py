@@ -104,13 +104,14 @@ class Journal:
         allowed = {
             "reserved": {"executing", "escalated"},
             "executing": {"verifying", "unknown"},
-            "verifying": {"recovered", "escalated"},
+            "verifying": {"recovered", "escalated", "rollback_pending"},
+            "rollback_pending": {"rolled_back", "escalated"},
         }
         with self.tx() as db:
             if new not in allowed.get(old, set()):
                 raise Denied("transition")
             if (
-                new in ("executing", "recovered")
+                new in ("executing", "recovered", "rollback_pending", "rolled_back")
                 and db.execute("SELECT 1 FROM stopped").fetchone()
             ):
                 raise Denied("stopped")
@@ -157,3 +158,38 @@ class Journal:
         )
         self.advance(fence, p.digest, "verifying", decision)
         return decision
+
+    def rollback_fixture(
+        self,
+        p: Proposal,
+        fence: int,
+        grant: str,
+        key: bytes,
+        restore: Callable[[], None],
+        verify: Callable[[], bool],
+    ) -> str:
+        """Isolated fixture hook only. No Kubernetes adapter is registered."""
+        expected = rollback_grant(p, fence, key)
+        if (
+            not hmac.compare_digest(expected, grant)
+            or not p.issued <= time.time() < p.expires
+        ):
+            raise Denied("rollback approval")
+        self.advance(fence, p.digest, "verifying", "rollback_pending")
+        try:
+            restore()
+            ok = verify() is True
+        except Exception:
+            self.advance(fence, p.digest, "rollback_pending", "escalated")
+            raise
+        state = "rolled_back" if ok else "escalated"
+        self.advance(fence, p.digest, "rollback_pending", state)
+        return state
+
+
+def rollback_grant(p: Proposal, fence: int, key: bytes) -> str:
+    if len(key) != 32:
+        raise Denied("key")
+    return hmac.digest(
+        key, f"fixture-rollback-v1:{p.digest}:{fence}".encode(), "sha256"
+    ).hex()

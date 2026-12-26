@@ -77,7 +77,9 @@ spec:
   - expression: >-
       request.namespace == 'argocd' && object.metadata.name == 'lab' &&
       object.spec == oldObject.spec && !has(oldObject.operation) &&
-      object.operation == {'sync': {'revision': 'REVISION', 'resources': [{'group': '', 'kind': 'Service', 'name': 'payment', 'namespace': 'resurge-lab'}]}} &&
+      object.operation.size() == 1 && object.operation.sync.size() == 2 &&
+      object.operation.sync.revision == 'REVISION' &&
+      object.operation.sync.resources == [{'group': '', 'kind': 'Service', 'name': 'payment', 'namespace': 'resurge-lab'}] &&
       object.spec.source.targetRevision == 'REVISION'
     message: resurge-pinned-payment-only
 ---
