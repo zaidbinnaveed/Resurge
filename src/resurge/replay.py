@@ -110,7 +110,9 @@ class Snapshot:
         abnormal = [row for row in rows if len(row) >= 3 and row[2] != "Running"]
         if len(abnormal) != 1 or not re.fullmatch("[a-z0-9-]{1,63}", abnormal[0][0]):
             raise ReplayError("insufficient_evidence")
-        name = abnormal[0][0]
+        return self.describe_prompt(abnormal[0][0], abnormal[0][2])
+
+    def describe_prompt(self, name: str, status: str) -> str:
         detail = self.read(
             Query(tool="DescribeResource", namespace=self.namespace, resource=name)
         )
@@ -124,7 +126,6 @@ class Snapshot:
             )
         )
         component = name.rsplit("-", 2)[0]
-        status = abnormal[0][2]
         if not re.fullmatch("[A-Za-z]{1,50}", status):
             raise ReplayError("invalid_status")
         data = json.dumps(

@@ -13,6 +13,7 @@ from uuid import UUID
 from fastapi.testclient import TestClient
 
 from resurge.api import create_app
+from resurge.bedi_live import investigate_alert, persist
 from resurge.detection import Stream, load
 from resurge.storage import database
 from resurge.telemetry import MAX_BYTES, NAMESPACE, SERVICES, Incomplete, observe
@@ -137,6 +138,12 @@ def main(mode):
             ids.add(UUID(response.json()["id"]))
         assert len(ids) == 1
         uid = ids.pop()
+        if alerts:
+            event = investigate_alert(PodLogs(), trace, time.monotonic() + 8)
+            assert len(json.loads(event)["refs"]) == 2
+            persist(engine, uid, event)
+            assert client.get(f"/v1/incidents/{uid}/audit").json()[-1]["event"] == event
+            print("P05 grounded abstention", event)
         try:
             observe(engine, uid, NAMESPACE, PodLogs(), trace)
         except Incomplete as error:

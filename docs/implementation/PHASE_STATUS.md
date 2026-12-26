@@ -9,7 +9,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P02](phases/P02-replay.md) | ACCEPTED |
 | [P03](phases/P03-lab.md) | ACCEPTED |
 | [P04](phases/P04-detection.md) | ACCEPTED |
-| P05 | NOT_STARTED |
+| [P05](phases/P05-bedi.md) | IN_PROGRESS |
 | P06 | NOT_STARTED |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
