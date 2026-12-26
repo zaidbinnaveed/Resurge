@@ -70,6 +70,19 @@ def create(service, listen, *, write=emit, downstream=None):
     provider.add_span_processor(SimpleSpanProcessor(Exporter(write)))
     tracer = provider.get_tracer("resurge.lab", "1")
     registry = CollectorRegistry()
+    disconnects = Counter(
+        "resurge_peer_disconnects",
+        "Client disconnected during HTTP handling",
+        registry=registry,
+    )
+
+    class Server(HTTPServer):
+        def finish_request(self, request, client_address):
+            try:
+                super().finish_request(request, client_address)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                disconnects.inc()
+
     count = Counter(
         "resurge_transactions",
         "Synthetic transactions",
@@ -150,7 +163,7 @@ def create(service, listen, *, write=emit, downstream=None):
             payload = {"trace": trace, "receipt": RECEIPT if status == 200 else None}
             self.reply(status, json.dumps(payload).encode())
 
-    return HTTPServer(listen, Handler)
+    return Server(listen, Handler)
 
 
 if __name__ == "__main__":

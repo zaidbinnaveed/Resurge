@@ -56,6 +56,20 @@ def lab_stack():
         yield servers, logs
 
 
+def test_disconnect_counted_without_traceback(lab_stack, monkeypatch, capsys):
+    servers, _ = lab_stack
+    server = servers["payment"]
+    with monkeypatch.context() as patch:
+
+        def disconnect(*args):
+            raise BrokenPipeError
+
+        patch.setattr(server, "RequestHandlerClass", disconnect)
+        server.finish_request(None, None)
+    assert b"resurge_peer_disconnects_total 1.0" in get(server, "/metrics")[1]
+    assert not capsys.readouterr().err
+
+
 def test_transaction(lab_stack):
     servers, logs = lab_stack
     code, body = get(servers["gateway"], "/transaction")

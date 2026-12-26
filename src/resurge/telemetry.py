@@ -83,8 +83,8 @@ def investigate(
             raise Incomplete("size")
         try:
             records = [Signal.model_validate_json(line) for line in data.splitlines()]
-        except ValidationError as exc:
-            raise Incomplete("malformed") from exc
+        except ValidationError:
+            raise Incomplete("malformed") from None
         matches = [r for r in records if r.trace == trace]
         if len(matches) != 2 or {r.kind for r in matches} != {"log", "span"}:
             raise Incomplete("incomplete")
