@@ -1,6 +1,7 @@
 import json
 import socket
 import threading
+import time
 from contextlib import ExitStack
 from http.client import HTTPConnection
 from uuid import UUID, uuid4
@@ -10,8 +11,10 @@ from fastapi.testclient import TestClient
 
 from lab.app import RECEIPT, create
 from resurge.api import create_app
+from resurge.detection import Stream
 from resurge.storage import database
 from resurge.telemetry import NAMESPACE, SERVICES, Incomplete, investigate, observe
+from scripts.evaluate_detection import dataset, reference
 
 
 class Reader:
@@ -80,6 +83,53 @@ def test_disconnect_counted_without_traceback(lab_stack, monkeypatch, capsys):
         server.finish_request(None, None)
     assert b"resurge_peer_disconnects_total 1.0" in get(server, "/metrics")[1]
     assert not capsys.readouterr().err
+
+
+@pytest.mark.parametrize("repeat", range(3))
+@pytest.mark.parametrize("fault", ["outage", "config", "latency", "pressure"])
+def test_reset(lab_stack, monkeypatch, fault, repeat):
+    servers, _ = lab_stack
+    payment = servers["payment"]
+    handler = payment.RequestHandlerClass
+    model = reference(list(dataset()))
+    stream = Stream(model)
+
+    def sample(seq, expected):
+        start = time.monotonic()
+        code, body = get(servers["gateway"], "/transaction")
+        ms = (time.monotonic() - start) * 1000
+        assert code == expected
+        assert json.loads(body)["receipt"] == (RECEIPT if code == 200 else None)
+        point = (float(code != 200), ms, float(ms > 250))
+        print("measured", fault, repeat, seq, point, model.scores(point))
+        return stream.alert(seq, point, 0, start + 3)
+
+    assert not sample(0, 200)
+    with ExitStack() as stack:
+        patch = stack.enter_context(monkeypatch.context())
+        original = handler.do_GET
+
+        def inject(self):
+            if fault == "latency":
+                time.sleep(0.32)
+                return original(self)
+            if fault == "config":
+                return self.reply(200, b'{"receipt":{"currency":"INVALID"}}')
+            return self.reply(503, b"{}")
+
+        if fault == "pressure":
+            for _ in range(4):
+                assert payment.slots.acquire(timeout=1)
+                stack.callback(payment.slots.release)
+        else:
+            patch.setattr(handler, "do_GET", inject)
+        assert [sample(i, 200 if fault == "latency" else 503) for i in (1, 2, 3)] == [
+            False,
+            True,
+            True,
+        ]
+    assert not sample(4, 200)
+    assert not sample(5, 200)
 
 
 def test_transaction(lab_stack):

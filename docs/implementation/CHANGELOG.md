@@ -1,5 +1,7 @@
 # Changes
 
+P04 adds bounded nearest-neighbor scoring, grouped evaluation against two conventional rules, isolated reset tests and repeated alert delivery in the disposable lab. No persistent schema or public API change.
+
 P00 introduces local repository checks, CI configuration and engineering drafts. No application contracts or migrations exist.
 
 P01 introduces v1 replay contracts, migrations 001 and 002, a restricted local client, transactional job leasing, synthetic evidence, tests and a Compose verification workflow.

@@ -36,6 +36,7 @@ uv run --locked alembic upgrade head
   export COVERAGE_FILE=artifacts/.coverage
   uv run --locked pytest -W error --cov=resurge.domain --cov-branch --cov-fail-under=85 -q
   uv run --locked python scripts/cli_smoke.py
+  uv run --locked python scripts/evaluate_detection.py
   if [[ ${1:-} == --lab ]]; then
     export RESURGE_SCOPE=resurge-lab
     bash scripts/lab.sh

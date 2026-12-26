@@ -12,7 +12,9 @@ def main(mode):
         raise ValueError("invalid probe")
     healthy = mode != "unavailable"
     trace = None
-    for _ in range(5 if healthy else 1):
+    samples = []
+    for _ in range(5 if healthy else 3):
+        start = time.monotonic()
         conn = HTTPConnection("gateway", 8080, timeout=5)
         try:
             conn.request("GET", "/transaction")
@@ -29,6 +31,7 @@ def main(mode):
         )
         if result["receipt"] != expected:
             raise RuntimeError("transaction mismatch")
+        samples.append([response.status, (time.monotonic() - start) * 1000])
         trace = result["trace"]
         time.sleep(0.15)
     if healthy:
@@ -39,7 +42,7 @@ def main(mode):
                 raise RuntimeError("direct payment path unexpectedly allowed")
         except TimeoutError:
             print("direct payment blocked", file=sys.stderr)
-    print(json.dumps({"trace": trace, "mode": mode}))
+    print(json.dumps({"trace": trace, "mode": mode, "samples": samples}))
 
 
 if __name__ == "__main__":
