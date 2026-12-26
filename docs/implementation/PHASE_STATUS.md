@@ -7,7 +7,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P00](phases/P00-bootstrap.md) | ACCEPTED |
 | [P01](phases/P01-backend-foundation.md) | ACCEPTED |
 | [P02](phases/P02-replay.md) | ACCEPTED |
-| [P03](phases/P03-lab.md) | PUBLISHED_PENDING_REVIEW |
+| [P03](phases/P03-lab.md) | ACCEPTED |
 | P04 | NOT_STARTED |
 | P05 | NOT_STARTED |
 | P06 | NOT_STARTED |
@@ -15,6 +15,12 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P03 accepted on 2026-12-26
+
+Owner authorized [PR 3](https://github.com/zaidbinnaveed/Resurge/pull/3) guarded at 762f4b911142fcec6626de9a3e69770b0ac25858. Runs 51958947070, 51958947004 and 51958924893 passed. Verified [main merge](https://github.com/zaidbinnaveed/Resurge/commit/b78f29fb06348c68a1e6baedc5cc0f8ed11655b9) parents a9761c7c9f4b376c79abb0e8aac2a3d493250974 and guarded head, identical tree 4b1a64ce479bae8bac4328f0c2ee6d4581d8d220.
+
+[Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/51989015585) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/51989015530) succeeded on that merge. 47 passed in 3.46 s. Lab, restore comparison and dependency audit passed. Logs confirm kind node and Compose container, network and volume removal. [Windows evidence and prior failed integrations](diagnostics/P03-summary.md) retained unchanged. This supersedes pending review notes.
 
 ## P01 accepted on 2026-12-26
 
