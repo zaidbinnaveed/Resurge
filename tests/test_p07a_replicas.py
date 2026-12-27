@@ -1,0 +1,44 @@
+"""Test the transformation and scope before collecting new lab evidence."""
+
+import json
+from itertools import permutations
+from pathlib import Path
+
+from scripts.p07a import Reader
+from scripts.p07a_replicas import ReplicaView, prioritize
+
+
+def test_prioritize():
+    healthy = "cart-abcde1234-abcde 1/1 Running"
+    unready = "cart-abcde1234-abcdf 0/1 Running"
+    broken = "cart-1234abcde-12345 0/1 Failed"
+    other = "auth-1234abcde-abcde 1/1 Running"
+    for a, b, c in permutations([healthy, unready, broken]):
+        original = f"HEADER\n{a}\n{other}\n{b}\n{c}"
+        table = prioritize(original)
+        assert table.splitlines() == ["HEADER", healthy, other, unready, broken]
+        assert prioritize(table) == table
+
+
+def test_audit_is_unchanged():
+    table = "HEADER\ncart-abcde1234-abcde 0/1 Pending\ncart-1234abcde-abcde 1/1 Running"
+
+    class Tools:
+        def execute(self, *args):
+            return {"observation": table}
+
+    reader = Reader(Tools())
+    view = ReplicaView(reader)
+    assert view("GetResources", resource_type="pods").endswith("Pending")
+    assert reader.steps[0]["observation"] == table
+    assert view("DescribeResource", resource_type="pods") == table
+    assert len(reader.steps) == len(view.steps) == 2
+
+
+def test_plan():
+    plan = json.loads(Path("research/replica-01/plan.json").read_bytes())
+    for field in range(3):
+        assert {r[field] for r in plan["calibration"]}.isdisjoint(
+            r[field] for r in plan["validation"]
+        )
+    assert len({r[0] for r in plan["validation"] + plan["calibration"]}) == 6

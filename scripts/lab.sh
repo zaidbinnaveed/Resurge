@@ -77,6 +77,14 @@ k wait --for=condition=Ready node --all --timeout=240s --request-timeout=260s
 k -n kube-system rollout status daemonset/calico-node --timeout=180s --request-timeout=200s
 k -n kube-system rollout status deploy/coredns --timeout=120s --request-timeout=150s
 kind load docker-image resurge-lab:local --name "$name"
+if [[ ${RUN_REP01:-0} == 1 && ${GITHUB_ACTIONS:-} == true ]]; then
+  k create namespace resurge-rollouts
+  k label namespace resurge-rollouts pod-security.kubernetes.io/enforce=restricted
+  k -n resurge-rollouts apply -f research/replica-01/fixture.yaml
+  .venv/bin/python scripts/p07a_capture.py "kind-$name" "$work/rollouts.json"
+  k delete namespace resurge-rollouts --wait --timeout=100s
+  env -i PATH=/usr/bin:/bin .venv/bin/python scripts/p07a_transfer.py < "$work/rollouts.json"
+fi
 k apply -f infra/bootstrap.yaml
 k apply -f infra/monitor.yaml
 k create namespace argocd
