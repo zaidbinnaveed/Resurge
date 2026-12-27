@@ -5,6 +5,7 @@ from itertools import permutations
 from pathlib import Path
 
 from scripts.p07a import Reader
+from scripts.p07a_policy import investigate
 from scripts.p07a_replicas import ReplicaView, prioritize
 
 
@@ -42,3 +43,22 @@ def test_plan():
             r[field] for r in plan["validation"]
         )
     assert len({r[0] for r in plan["validation"] + plan["calibration"]}) == 6
+
+
+def test_partial_readiness_requires_detail():
+    class Tools:
+        def execute(self, tool, args):
+            if tool == "GetResources" and args["resource_type"] == "pods":
+                return {
+                    "observation": "NAME READY STATUS\nstore-123456789-abcde 1/3 Running"
+                }
+            return {"observation": ""}
+
+    for mode, expected in (("hybrid", False), ("containers", True)):
+        reader = Reader(Tools())
+        _, supported = investigate(reader, "demo", ["store"], mode)
+        assert (
+            any(step["action_name"] == "DescribeResource" for step in reader.steps)
+            == expected
+        )
+        assert not supported

@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+from copy import deepcopy
 from pathlib import Path
 
 NS = "resurge-rollouts"
@@ -31,7 +32,7 @@ def k(*args, payload=None):
     ).stdout
 
 
-def deploy(name, count, fault):
+def deploy(name, count, fault, paired=False):
     container = {
         "name": "app",
         "image": "resurge-lab:local",
@@ -61,7 +62,30 @@ def deploy(name, count, fault):
             "seccompProfile": {"type": "RuntimeDefault"},
         },
     }
-    if fault in ("binding", "config"):
+    if paired:
+        helper = deepcopy(container)
+        helper["name"] = "helper"
+        pod["containers"].append(helper)
+        container["command"][
+            -1
+        ] = """from http.server import HTTPServer, BaseHTTPRequestHandler
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(204 if self.path == '/ready' else 404)
+        self.end_headers()
+HTTPServer(('',8080), Handler).serve_forever()
+"""
+        container["ports"] = [{"containerPort": 8080}]
+        container["readinessProbe"] = {
+            "httpGet": {
+                "port": 8081 if fault == "port" else 8080,
+                "scheme": "HTTPS" if fault == "protocol" else "HTTP",
+                "path": "/missing" if fault == "path" else "/ready",
+            },
+            "periodSeconds": 2,
+            "initialDelaySeconds": 2,
+        }
+    elif fault in ("binding", "config"):
         field = "secretKeyRef" if fault == "binding" else "configMapKeyRef"
         container["env"] = [
             {"name": "SETTING", "valueFrom": {field: {"name": "absent", "key": "item"}}}
@@ -98,13 +122,17 @@ def snapshot(name, count, blocked):
     while time.monotonic() < deadline:
         table = k("get", "pods", "-l", "app=" + name)
         pods = [line.split() for line in table.splitlines()[1:]]
-        healthy = [r for r in pods if r[1:3] == ["1/1", "Running"]]
+        healthy = [r for r in pods if r[1] in ("1/1", "2/2") and r[2] == "Running"]
         if len(pods) == count + int(blocked) and len(healthy) == count:
             abnormal = [p for p in pods if p not in healthy]
+            if blocked and abnormal[0][2] == "Running" and abnormal[0][1] != "1/2":
+                time.sleep(2)
+                continue
             if not blocked or abnormal[0][2] in {
                 "Pending",
                 "CreateContainerConfigError",
                 "ErrImageNeverPull",
+                "Running",
             }:
                 detail = {}
                 for row in abnormal:
@@ -130,12 +158,21 @@ def main():
         r"kind-resurge-[a-f0-9]{12}", sys.argv[1]
     ):
         raise RuntimeError("disposable CI lab only")
-    plan = json.loads(Path("research/replica-01/plan.json").read_bytes())
+    paired = os.getenv("RUN_REP02") == "1"
+    plan = json.loads(
+        Path(
+            "research/replica-02/plan.json"
+            if paired
+            else "research/replica-01/plan.json"
+        ).read_bytes()
+    )
     results = {}
-    for name, count, fault in plan["calibration"] + plan["validation"]:
-        deploy(name, count, None)
+    for name, count, fault in ([] if paired else plan["calibration"]) + plan[
+        "validation"
+    ]:
+        deploy(name, count, None, paired)
         steady = snapshot(name, count, False)
-        deploy(name, count, fault)
+        deploy(name, count, fault, paired)
         results[name] = [steady, snapshot(name, count, True)]
     Path(sys.argv[2]).write_text(json.dumps(results))
 

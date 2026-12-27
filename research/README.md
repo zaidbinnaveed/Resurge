@@ -1,0 +1,34 @@
+# RESURGE research register
+
+Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
+
+## Experiment index
+
+|ID and commit|Question and configuration|Measurement, limitation and decision|
+|---|---|---|
+|REPLAY-01 · 304dd4dfb0f656238ff54d33894d55dd3e87013c|Can structured Qwen localize d14 and d22 from two reads?|0/2 joint in both repeats. Closure 0 and 1. Reject symptom copying. [P02](../docs/implementation/diagnostics/P02-summary.md)|
+|REACT-01 · 304dd4dfb0f656238ff54d33894d55dd3e87013c|Does 4096 context fit upstream prompts?|TrainTicket failed before generation. Retain failed probe.|
+|REACT-02 · 304dd4dfb0f656238ff54d33894d55dd3e87013c|Does 6144 fix the two-step probe?|Both repeated queries and exhausted budget. 0 joint. Larger context alone insufficient.|
+|DET-01 · 1eeb16d7a7d3e8ea1081ac71a0d57c6b57c4a5d9|Can nearest neighbors improve detection? Seed 410 slow traffic.|Fixed/SLO/ML F1 .371/.701/.875. Workload confounding, revise.|
+|DET-02 · 1eeb16d7a7d3e8ea1081ac71a0d57c6b57c4a5d9|Add fast traffic, seed 411.|F1 .367/.675/.830. Coupled scenarios, rebalance.|
+|DET-03 · 1eeb16d7a7d3e8ea1081ac71a0d57c6b57c4a5d9|Train on healthy windows, seed 411. Test balanced blocks, seed 412.|F1 .367/.667/.851. One ML false start, simulation only. [Detection protocol](../docs/implementation/diagnostics/P04-summary.md)|
+|VOTE-01 · 7dcded4e0dd953d6f52b4d317202f00a9b7a9d80|Do two channel votes support confidence? Seeds 501/502, 2000 each.|.886 estimated reliability, conditional Brier .11577. No real calibration inference.|
+|BEDI-01 · 7dcded4e0dd953d6f52b4d317202f00a9b7a9d80|Compare fixed, rule, graph, signature, cost and v1 on d14/d22.|Every arm 0/2 joint. V1 accepted duplicated symptoms. Reject gate.|
+|BEDI-02 · 7dcded4e0dd953d6f52b4d317202f00a9b7a9d80|Require specific mechanism and distinct evidence.|0/2 answered. Narrow gate loses coverage. [P05](../docs/implementation/diagnostics/P05-summary.md)|
+|SIM-01 · 1135b94b5945c89fb63f3b7dca9b45bb77c01023|Does graph selection improve over fixed? Fit 601, test 602.|341 vs 217 correct of 1600. Graph abstains 1251 times. Limited coverage.|
+|SIM-02 · 1135b94b5945c89fb63f3b7dca9b45bb77c01023|Reverse propagation, seed 603.|233 vs 286. Direction sensitivity confounded by seed. [P06](../docs/implementation/diagnostics/P06-summary.md)|
+|AUDIT-01 · 5a6472601cb4943dc4b507a820c641ce03fe4add|Measure listing eligibility on 24 development caches.|14 empty sets. Broaden discovery. No labels used in census.|
+|SIM-03 · 5a6472601cb4943dc4b507a820c641ce03fe4add|Transpose supplied edges on seed 602.|303 lost, 195 gained. Reject unconditional trust. [Audit](../docs/implementation/phases/P07-A.md)|
+|SIM-04 · 1ebb7a402a42a862f7411eaf5b4c3a2e0b35f02f|Split or switch two reads on 602 and 603.|244/324 and 135/169 errors vs 8/8. Reject unconfirmed fallback.|
+|SIM-05 · 1ebb7a402a42a862f7411eaf5b4c3a2e0b35f02f|Early rejection under four reads.|Graph hits 744/621 vs 645/510. Fixed adaptive wins under reversal. [Full matrix and replay](../docs/implementation/diagnostics/P07-A-search.md)|
+|CLOUD-00A · 0ff12478399ad7474d2790de2d61c5fdc7cc0858|Test graph ordering on 24 cases.|All tied fixed at 18. Invalid multiline parsing. Preserve and supersede.|
+|CLOUD-00B · 0ff12478399ad7474d2790de2d61c5fdc7cc0858|Check category-independent scorer ingestion.|Fixed ECR 17/24 fell to 15/24 after restoring performance rule. Use corrected scores only.|
+|CLOUD-01-01 through 20 · 0ff12478399ad7474d2790de2d61c5fdc7cc0858|[Per-arm register](cloud-01.csv), 20 steps, typed mechanisms, ablations, masking and matched Qwen.|[Counters and costs](p07a-development.csv). Combined 22/24, gated 17/24. Best ablation 21/24. No superiority claim.|
+|REP-01 · 4bd0aa0f1e4791b7bc3baac679f0f6e43ee09436|[Locked rollout plan](replica-01/plan.json). Test invariance to healthy replica position.|[Measurements and adverse findings](replica-01/results.md). Separate kind experiment.|
+
+## Methods and integrity
+
+- [Benchmark policy and citations](../docs/benchmark-protocol.md), [original algorithm and information gain](../docs/adr/0006-bedi.md), [data boundary](../docs/adr/0004-local-replay.md) and [broker controls](../docs/adr/0007-lab-broker.md).
+- [Development selection](manifests/development.json), [cache hashes](manifests/p07a-observations.csv), [evaluator hashes](manifests/p07a-evaluator.json), [ReAct pins](manifests/react.json), [model parameters](manifests/low-memory.json). No reserved labels, raw traces or credentials in Git.
+- [CLOUD-01 reproduction, uncertainty and limitations](../docs/implementation/diagnostics/P07-A-cloud.md). Screen score per pair is the maximum matching rule weight. Direct mechanism findings precede fallback ranking. Relative latency uses max(current / max(1 ms, normal)). The gate requires a single finding with at least two distinct facets. It estimates no probability. Version-specific constants live in the referenced scripts.
+- Before a new evaluation, record eligibility, grouped assignment, duplicate checks, metrics, resource limits, planned contrasts and rejection criteria. Lock source before measuring. Retire exposed validation groups from further independent claims. Each follow-up must append its ID, SHA, hypothesis, configuration, outcomes, costs, failures, limitations and retention decision. Confirmatory data remain inaccessible during optimization. No research prediction authorizes remediation.

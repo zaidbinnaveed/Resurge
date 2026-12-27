@@ -242,6 +242,7 @@ def investigate(read, ns, allowed, mode):
     targets = list(dict.fromkeys(c["fault_object"] for c in initial))
     enhanced = mode in (
         "hybrid",
+        "containers",
         "relative",
         "routing",
         "no-alerts",
@@ -298,7 +299,11 @@ def investigate(read, ns, allowed, mode):
                 report(target, "node_network_packet_loss", "metric")
         if kind == "app" and name in pods:
             pod = pods[name]
-            if pod[2] != "Running" or pod[1].startswith("0/"):
+            if (
+                pod[2] != "Running"
+                or pod[1].startswith("0/")
+                or (mode == "containers" and len(set(pod[1].split("/"))) > 1)
+            ):
                 detail = describe("pods", pod[0])
                 config = workload(name)
                 errors = logs(name)
