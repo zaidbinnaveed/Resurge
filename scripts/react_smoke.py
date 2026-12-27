@@ -28,6 +28,8 @@ TOKENIZER = "4d8e648e98dd17b6db74534026830a3a522d98902e6952e6e9bd7c98cc3a1fa6"
 
 
 class LocalRunner:
+    max_calls = 2
+
     def __init__(self, root):
         self.root = root
         self.model = Path(os.getenv("RESURGE_MODEL", "artifacts/qwen.gguf")).resolve()
@@ -64,7 +66,7 @@ class LocalRunner:
         trace = {}
         self.calls.append(trace)
         if (
-            len(self.calls) > 2
+            len(self.calls) > self.max_calls
             or len(prompt) > 30000
             or re.search(
                 r"(?i)(?:<\||bearer\s+|-----BEGIN |password\s*[:=]|api[_-]?key\s*[:=]|milestone\.json|process-label/)",

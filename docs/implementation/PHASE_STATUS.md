@@ -11,11 +11,15 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| [P07-A](phases/P07-A.md) | IN_PROGRESS — development audit |
+| [P07-A](phases/P07-A.md) | IN_PROGRESS — [24-case development replay](diagnostics/P07-A-cloud.md) |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P07-A development replay | 2026-12-27 Karachi
+
+[Draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) remains open. Combined ranking achieved 22/24 joint hits with seven submissions below the internal evidence threshold. Requiring support gave 17/24 joint hits with zero wrong answers and seven abstentions. Strongest ablation 21/24. See [methods, adverse results and limitations](diagnostics/P07-A-cloud.md). No held-out scoring, action path, merge or phase acceptance.
 
 ## P07-A development audit | 2026-12-27 Karachi
 
