@@ -1,0 +1,31 @@
+108 passed in 14.34s
+namespace "resurge-rollouts" deleted
+REP-02 digests db87c375bef519c87ee63f2c42946bcdf16ea6c863e6ffe7fe14cae7fcad9a35 e188779d8f81a88350f39fa5c9fd2e9b5dcef7fa968948842cf99b43b5e6d8e9
+REP-02 result hybrid healthy {"n": 6, "ns": 606014, "reads": 42}
+REP-02 result hybrid natural {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 1509752, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result hybrid first {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 508372, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result hybrid last {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 480673, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result hybrid masked {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 490362, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result ordering healthy {"n": 6, "ns": 419387, "reads": 42}
+REP-02 result ordering natural {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 614949, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result ordering first {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 580958, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result ordering last {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 559599, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result ordering masked {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 565431, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result partial healthy {"n": 6, "ns": 259181, "reads": 42}
+REP-02 result partial natural {"accepted": 1, "accepted_hits": 1, "answers": 6, "joint": 2, "n": 6, "ns": 1016825, "reads": 53, "squared_error": 1.0000000000000002}
+REP-02 result partial first {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 492092, "reads": 48, "squared_error": 1.3333333333333335}
+REP-02 result partial last {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 814622, "reads": 58, "squared_error": 0.6666666666666667}
+REP-02 result partial masked {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 486675, "reads": 54, "squared_error": 1.3333333333333335}
+REP-02 result both healthy {"n": 6, "ns": 386507, "reads": 42}
+REP-02 result both natural {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 941727, "reads": 58, "squared_error": 0.6666666666666667}
+REP-02 result both first {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 877008, "reads": 58, "squared_error": 0.6666666666666667}
+REP-02 result both last {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 860477, "reads": 58, "squared_error": 0.6666666666666667}
+REP-02 result both masked {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 649795, "reads": 60, "squared_error": 1.3333333333333335}
+REP-02 result rule healthy {"n": 6, "ns": 38603, "reads": 6}
+REP-02 result rule natural {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 84386, "reads": 12}
+REP-02 result rule first {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 61453, "reads": 12}
+REP-02 result rule last {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 65421, "reads": 12}
+REP-02 result rule masked {"n": 6, "ns": 55564, "reads": 12}
+Forbidden as expected: GET /api/v1/namespaces/resurge-monitor/pods?limit=1 HTTP 403
+Forbidden as expected: POST /api/v1/namespaces/resurge-lab/configmaps HTTP 403
+Found no known vulnerabilities and no adverse project statuses in 45 packages

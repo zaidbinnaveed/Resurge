@@ -59,27 +59,55 @@ class PairTools(SnapshotTools):
         return super().execute(tool, args)
 
 
+def corroborate(config, cause):
+    import yaml
+
+    containers = yaml.safe_load(config)["spec"]["template"]["spec"]["containers"]
+    checks = []
+    for container in containers:
+        probe = container.get("readinessProbe", {}).get("httpGet")
+        if not probe:
+            continue
+        ports = {p["containerPort"] for p in container.get("ports", [])}
+        if cause == "readiness_probe_incorrect_port":
+            checks.append(bool(ports) and probe["port"] not in ports)
+        else:
+            checks.append(
+                cause == "readiness_probe_incorrect_protocol"
+                and probe.get("scheme") == "HTTPS"
+                and probe["port"] in ports
+            )
+    return checks == [True]
+
+
 def evaluate(data, plan):
-    for arm in ("hybrid", "ordering", "partial", "both", "rule"):
-        for order in ("healthy", "natural", "first", "last", "masked"):
+    for arm in ("both", "rule", "bounded"):
+        for order in ("healthy", "early", "late", "masked"):
             counts = Counter()
             for i, (name, _, fault) in enumerate(plan["validation"]):
                 other = plan["validation"][i - 1][0]
-                case = data[name][int(order != "healthy")]
+                case = data[name][
+                    {"healthy": 0, "early": 1, "late": 2, "masked": 2}[order]
+                ]
                 control = data[other][0]
                 view = combine(case, control, order)
                 view["configs"] = {name: case["config"], other: control["config"]}
                 reader = Reader(PairTools(view))
                 start = time.perf_counter_ns()
-                if arm == "rule":
+                if arm in ("rule", "bounded"):
                     answer = rule(reader)
                     gate = False
+                    if answer and arm == "bounded":
+                        config = reader(
+                            "GetAppYAML", app_name=answer["fault_object"][4:]
+                        )
+                        gate = corroborate(config, answer["root_cause"])
                 else:
                     proposals, gate = investigate(
-                        ReplicaView(reader) if arm in ("ordering", "both") else reader,
+                        ReplicaView(reader),
                         "resurge-rollouts",
                         sorted(view["configs"]),
-                        "containers" if arm in ("partial", "both") else "hybrid",
+                        "containers",
                     )
                     answer = proposals[0] if proposals else None
                 counts["ns"] += time.perf_counter_ns() - start
@@ -102,15 +130,28 @@ def evaluate(data, plan):
                         counts["squared_error"] += (
                             (2 / 3 if gate else 1 / 3) - int(correct)
                         ) ** 2
-            print("REP-02 result", arm, order, json.dumps(counts, sort_keys=True))
+            print("REP-03 result", arm, order, json.dumps(counts, sort_keys=True))
 
 
 if __name__ == "__main__":
     payload = sys.stdin.buffer.read()
-    plan = Path("research/replica-02/plan.json").read_bytes()
+    plan = Path("research/replica-03/plan.json").read_bytes()
     print(
-        "REP-02 digests",
+        "REP-03 digests",
         hashlib.sha256(plan).hexdigest(),
         hashlib.sha256(payload).hexdigest(),
     )
-    evaluate(json.loads(payload), json.loads(plan))
+    data = json.loads(payload)
+    for i in (1, 2):
+        warnings = [
+            " ".join(pair[i]["detail"].values()).lower() for pair in data.values()
+        ]
+        print(
+            "REP-03 warning counts",
+            i,
+            {
+                k: sum(k in w for w in warnings)
+                for k in ("connection refused", "server gave http", "404")
+            },
+        )
+    evaluate(data, json.loads(plan))

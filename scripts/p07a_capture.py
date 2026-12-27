@@ -73,12 +73,17 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(204 if self.path == '/ready' else 404)
         self.end_headers()
-HTTPServer(('',8080), Handler).serve_forever()
+HTTPServer(('',9090), Handler).serve_forever()
 """
-        container["ports"] = [{"containerPort": 8080}]
+        container["ports"] = [{"containerPort": 9090}]
+        container["startupProbe"] = {
+            "tcpSocket": {"port": 9090},
+            "failureThreshold": 30,
+            "periodSeconds": 1,
+        }
         container["readinessProbe"] = {
             "httpGet": {
-                "port": 8081 if fault == "port" else 8080,
+                "port": 9091 if fault == "port" else 9090,
                 "scheme": "HTTPS" if fault == "protocol" else "HTTP",
                 "path": "/missing" if fault == "path" else "/ready",
             },
@@ -142,7 +147,9 @@ def snapshot(name, count, blocked):
                         for l in details.splitlines()
                         if l.strip().startswith("Warning")
                     )
-                if all(detail.values()):
+                if all(
+                    "Readiness probe failed" in warning for warning in detail.values()
+                ):
                     return {
                         "pods": table,
                         "detail": detail,
@@ -158,22 +165,17 @@ def main():
         r"kind-resurge-[a-f0-9]{12}", sys.argv[1]
     ):
         raise RuntimeError("disposable CI lab only")
-    paired = os.getenv("RUN_REP02") == "1"
-    plan = json.loads(
-        Path(
-            "research/replica-02/plan.json"
-            if paired
-            else "research/replica-01/plan.json"
-        ).read_bytes()
-    )
+    if os.getenv("RUN_REP03") != "1":
+        raise RuntimeError("explicit fixture selection required")
+    plan = json.loads(Path("research/replica-03/plan.json").read_bytes())
     results = {}
-    for name, count, fault in ([] if paired else plan["calibration"]) + plan[
-        "validation"
-    ]:
-        deploy(name, count, None, paired)
+    for name, count, fault in plan["validation"]:
+        deploy(name, count, None, True)
         steady = snapshot(name, count, False)
-        deploy(name, count, fault, paired)
+        deploy(name, count, fault, True)
         results[name] = [steady, snapshot(name, count, True)]
+        time.sleep(8)
+        results[name].append(snapshot(name, count, True))
     Path(sys.argv[2]).write_text(json.dumps(results))
 
 

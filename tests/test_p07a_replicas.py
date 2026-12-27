@@ -62,3 +62,34 @@ def test_partial_readiness_requires_detail():
             == expected
         )
         assert not supported
+
+
+def test_bound_warning(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from p07a_sidecar import corroborate
+
+    def config(port):
+        return json.dumps(
+            {
+                "spec": {
+                    "template": {
+                        "spec": {
+                            "containers": [
+                                {
+                                    "ports": [{"containerPort": 8000}],
+                                    "readinessProbe": {
+                                        "httpGet": {"port": port, "scheme": "HTTPS"}
+                                    },
+                                },
+                                {"name": "helper"},
+                            ]
+                        }
+                    }
+                }
+            }
+        )
+
+    assert corroborate(config(8000), "readiness_probe_incorrect_protocol")
+    assert not corroborate(config(8000), "readiness_probe_incorrect_port")
+    assert corroborate(config(8001), "readiness_probe_incorrect_port")
+    assert not corroborate(config(8001), "readiness_probe_incorrect_protocol")
