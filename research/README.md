@@ -1,5 +1,7 @@
 # RESURGE research register
 
+**P07-A paused by owner.** [Continuation instructions](HANDOFF.md) supersede earlier handoffs. The latest experimental checkpoint is `bf6fb4667cce79010fafd4669663f4d8ae65ce62`. REP-01 through REP-04 are closed to further tuning. Await explicit authorization.
+
 Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
 
 ## Experiment index

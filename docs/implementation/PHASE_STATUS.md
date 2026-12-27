@@ -11,11 +11,15 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| [P07-A](phases/P07-A.md) | IN_PROGRESS — [24-case development replay](diagnostics/P07-A-cloud.md) |
+| [P07-A](phases/P07-A.md) | PAUSED — [owner authorization required to resume](../../research/HANDOFF.md) |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P07-A pause following REP-04
+
+Experimental checkpoint `bf6fb4667cce79010fafd4669663f4d8ae65ce62` is published on [draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7). [Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/52155259789) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/52155259877) passed. The [register](../../research/README.md) preserves all four iterations and adverse findings. Next work requires explicit owner authorization. P07 remains unfrozen.
 
 ## P07-A resumed | replica and event transfer controls
 
