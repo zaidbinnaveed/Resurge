@@ -25,8 +25,8 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 |CLOUD-00B · 0ff12478399ad7474d2790de2d61c5fdc7cc0858|Check category-independent scorer ingestion.|Fixed ECR 17/24 fell to 15/24 after restoring performance rule. Use corrected scores only.|
 |CLOUD-01-01 through 20 · 0ff12478399ad7474d2790de2d61c5fdc7cc0858|[Per-arm register](cloud-01.csv), 20 steps, typed mechanisms, ablations, masking and matched Qwen.|[Counters and costs](p07a-development.csv). Combined 22/24, gated 17/24. Best ablation 21/24. No superiority claim.|
 |REP-01 · 4bd0aa0f1e4791b7bc3baac679f0f6e43ee09436|[Locked rollout plan](replica-01/plan.json). Test invariance to healthy replica position.|[Measurements and adverse findings](replica-01/results.md). Separate kind experiment.|
-
 |REP-02 · 5e37e28d962fe70c71496bfe647a32085e10d60f|[Plan](replica-02/plan.json). Does checking partial readiness improve gated recall?|[Evidence](replica-02/results.md). Two supported hits versus zero for ordering alone. Same two joint hits as the direct rule with 46 extra reads. Reject efficiency claim.|
+|REP-03 / ef913eda21b2d05db76ccbdd07b0ccee00364167|[Plan](replica-03/plan.json). Can warning and YAML checks cut reads after a startup probe?|[Results](replica-03/results.md). Same 2/6 hits with 18 versus 58 reads, but higher CPU wall time. Warning histories conflate events.|
 
 ## Methods and integrity
 

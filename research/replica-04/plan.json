@@ -1,0 +1,7 @@
+{
+  "id":"REP-04",
+  "reference":"ef913eda21b2d05db76ccbdd07b0ccee00364167",
+  "hypothesis":"Requiring mechanism and probe failure in the same event reduces wrong answers. TLS-specific evidence improves protocol recall. Evaluate both independently.",
+  "validation":[["sycamore",2,"path"],["poplar",1,"protocol"],["rowan",2,"port"],["cherry",1,"path"],["lime",2,"protocol"],["fir",1,"port"]],
+  "protocol":"Six independent deployments in a fresh kind cluster. Same mechanisms and startup check as REP-03. Compare original rule and bounded gate, same-line only, TLS only, both, and both gated. No guessing for 404. Keep unsupported cases in denominator. Treat results as paired mechanism controls only. Report all two time points and masked controls. Stop this diagnostic series after testing the two hypotheses."
+}

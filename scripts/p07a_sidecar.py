@@ -28,7 +28,35 @@ def combine(case, control, order):
     return merged
 
 
-def rule(reader):
+def warning_cause(warning, *, scoped, tls):
+    records = [
+        line
+        for line in warning.lower().splitlines()
+        if "readiness probe failed" in line
+    ]
+    if not records:
+        return None
+    if not scoped:
+        records = [warning.lower()]
+    causes = set()
+    for record in records:
+        if "connection refused" in record:
+            causes.add("port")
+        elif "server gave http" in record or (
+            tls
+            and "https://" in record
+            and (
+                "first record does not look like a tls handshake" in record
+                or "wrong version number" in record
+            )
+        ):
+            causes.add("protocol")
+    if len(causes) == 1:
+        return "readiness_probe_incorrect_" + causes.pop()
+    return None
+
+
+def rule(reader, arm):
     for pod in rows(
         reader("GetResources", resource_type="pods", namespace="resurge-rollouts")
     ):
@@ -40,15 +68,13 @@ def rule(reader):
             name=pod[0],
             namespace="resurge-rollouts",
         ).lower()
-        if "readiness probe failed" in warning:
-            if "connection refused" in warning:
-                return prediction(
-                    "app/" + app(pod[0]), "readiness_probe_incorrect_port"
-                )
-            if "server gave http" in warning:
-                return prediction(
-                    "app/" + app(pod[0]), "readiness_probe_incorrect_protocol"
-                )
+        cause = warning_cause(
+            warning,
+            scoped=arm in ("scoped", "combined", "gated"),
+            tls=arm in ("tls", "combined", "gated"),
+        )
+        if cause:
+            return prediction("app/" + app(pod[0]), cause)
     return None
 
 
@@ -81,7 +107,7 @@ def corroborate(config, cause):
 
 
 def evaluate(data, plan):
-    for arm in ("both", "rule", "bounded"):
+    for arm in ("both", "rule", "bounded", "scoped", "tls", "combined", "gated"):
         for order in ("healthy", "early", "late", "masked"):
             counts = Counter()
             for i, (name, _, fault) in enumerate(plan["validation"]):
@@ -94,10 +120,10 @@ def evaluate(data, plan):
                 view["configs"] = {name: case["config"], other: control["config"]}
                 reader = Reader(PairTools(view))
                 start = time.perf_counter_ns()
-                if arm in ("rule", "bounded"):
-                    answer = rule(reader)
+                if arm != "both":
+                    answer = rule(reader, arm)
                     gate = False
-                    if answer and arm == "bounded":
+                    if answer and arm in ("bounded", "gated"):
                         config = reader(
                             "GetAppYAML", app_name=answer["fault_object"][4:]
                         )
@@ -126,18 +152,18 @@ def evaluate(data, plan):
                     counts["joint"] += int(correct)
                     counts["accepted"] += int(gate)
                     counts["accepted_hits"] += int(correct and gate)
-                    if arm != "rule":
+                    if arm in ("both", "bounded", "gated"):
                         counts["squared_error"] += (
                             (2 / 3 if gate else 1 / 3) - int(correct)
                         ) ** 2
-            print("REP-03 result", arm, order, json.dumps(counts, sort_keys=True))
+            print("REP-04 result", arm, order, json.dumps(counts, sort_keys=True))
 
 
 if __name__ == "__main__":
     payload = sys.stdin.buffer.read()
-    plan = Path("research/replica-03/plan.json").read_bytes()
+    plan = Path("research/replica-04/plan.json").read_bytes()
     print(
-        "REP-03 digests",
+        "REP-04 digests",
         hashlib.sha256(plan).hexdigest(),
         hashlib.sha256(payload).hexdigest(),
     )
@@ -147,11 +173,19 @@ if __name__ == "__main__":
             " ".join(pair[i]["detail"].values()).lower() for pair in data.values()
         ]
         print(
-            "REP-03 warning counts",
+            "REP-04 warning counts",
             i,
             {
                 k: sum(k in w for w in warnings)
-                for k in ("connection refused", "server gave http", "404")
+                for k in (
+                    "connection refused",
+                    "server gave http",
+                    "404",
+                    "tls handshake",
+                    "https://",
+                    "eof",
+                    "reset by peer",
+                )
             },
         )
     evaluate(data, json.loads(plan))

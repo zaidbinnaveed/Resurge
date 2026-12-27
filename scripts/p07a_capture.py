@@ -165,9 +165,9 @@ def main():
         r"kind-resurge-[a-f0-9]{12}", sys.argv[1]
     ):
         raise RuntimeError("disposable CI lab only")
-    if os.getenv("RUN_REP03") != "1":
+    if os.getenv("RUN_REP04") != "1":
         raise RuntimeError("explicit fixture selection required")
-    plan = json.loads(Path("research/replica-03/plan.json").read_bytes())
+    plan = json.loads(Path("research/replica-04/plan.json").read_bytes())
     results = {}
     for name, count, fault in plan["validation"]:
         deploy(name, count, None, True)

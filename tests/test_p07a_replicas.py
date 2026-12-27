@@ -64,6 +64,34 @@ def test_partial_readiness_requires_detail():
         assert not supported
 
 
+def test_scoped_probe_evidence(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from p07a_sidecar import warning_cause
+
+    start = "Startup probe failed: connection refused\n"
+    tls = "Readiness probe failed: Get https://demo:8080 tls: first record does not look like a TLS handshake"
+    assert (
+        warning_cause(start + tls, scoped=False, tls=False)
+        == "readiness_probe_incorrect_port"
+    )
+    assert (
+        warning_cause(start + tls, scoped=True, tls=True)
+        == "readiness_probe_incorrect_protocol"
+    )
+    assert (
+        warning_cause(
+            start + "Readiness probe failed: status 404", scoped=True, tls=True
+        )
+        is None
+    )
+    assert (
+        warning_cause(
+            tls + "\nReadiness probe failed: connection refused", scoped=True, tls=True
+        )
+        is None
+    )
+
+
 def test_bound_warning(monkeypatch):
     monkeypatch.syspath_prepend("scripts")
     from p07a_sidecar import corroborate
