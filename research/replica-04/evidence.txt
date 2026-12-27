@@ -1,0 +1,36 @@
+110 passed in 14.75s
+namespace "resurge-rollouts" deleted
+REP-04 digests 5345c9c4ba6a991549b80ff54dd90474832e8f7a54625fe26c625221d728c98d fa1e655aeb177bc59261a391eed7a2754774933c0701e178c5250e3f21f0cbe4
+REP-04 warning counts 1 {'connection refused': 6, 'server gave http': 0, '404': 2, 'tls handshake': 2, 'https://': 2, 'eof': 0, 'reset by peer': 0}
+REP-04 warning counts 2 {'connection refused': 6, 'server gave http': 0, '404': 2, 'tls handshake': 2, 'https://': 2, 'eof': 0, 'reset by peer': 0}
+REP-04 result both healthy {"n": 6, "ns": 769945, "reads": 42}
+REP-04 result both early {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 2451872, "reads": 58, "squared_error": 0.6666666666666667}
+REP-04 result both late {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 1201489, "reads": 58, "squared_error": 0.6666666666666667}
+REP-04 result both masked {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 706826, "reads": 60, "squared_error": 1.3333333333333335}
+REP-04 result rule healthy {"n": 6, "ns": 40355, "reads": 6}
+REP-04 result rule early {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 88785, "reads": 12}
+REP-04 result rule late {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 79569, "reads": 12}
+REP-04 result rule masked {"n": 6, "ns": 63540, "reads": 12}
+REP-04 result bounded healthy {"n": 6, "ns": 34848, "reads": 6}
+REP-04 result bounded early {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 64714977, "reads": 18, "squared_error": 0.6666666666666667}
+REP-04 result bounded late {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 49712396, "reads": 18, "squared_error": 0.6666666666666667}
+REP-04 result bounded masked {"n": 6, "ns": 79278, "reads": 12}
+REP-04 result scoped healthy {"n": 6, "ns": 35185, "reads": 6}
+REP-04 result scoped early {"accepted": 0, "accepted_hits": 0, "answers": 2, "joint": 2, "n": 6, "ns": 84107, "reads": 12}
+REP-04 result scoped late {"accepted": 0, "accepted_hits": 0, "answers": 2, "joint": 2, "n": 6, "ns": 75521, "reads": 12}
+REP-04 result scoped masked {"n": 6, "ns": 64862, "reads": 12}
+REP-04 result tls healthy {"n": 6, "ns": 34776, "reads": 6}
+REP-04 result tls early {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 81342, "reads": 12}
+REP-04 result tls late {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 77135, "reads": 12}
+REP-04 result tls masked {"n": 6, "ns": 61444, "reads": 12}
+REP-04 result combined healthy {"n": 6, "ns": 34153, "reads": 6}
+REP-04 result combined early {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 4, "n": 6, "ns": 78095, "reads": 12}
+REP-04 result combined late {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 4, "n": 6, "ns": 74869, "reads": 12}
+REP-04 result combined masked {"n": 6, "ns": 60303, "reads": 12}
+REP-04 result gated healthy {"n": 6, "ns": 33393, "reads": 6}
+REP-04 result gated early {"accepted": 4, "accepted_hits": 4, "answers": 4, "joint": 4, "n": 6, "ns": 33761686, "reads": 16, "squared_error": 0.44444444444444453}
+REP-04 result gated late {"accepted": 4, "accepted_hits": 4, "answers": 4, "joint": 4, "n": 6, "ns": 33140518, "reads": 16, "squared_error": 0.44444444444444453}
+REP-04 result gated masked {"n": 6, "ns": 76391, "reads": 12}
+Forbidden as expected: GET /api/v1/namespaces/resurge-monitor/pods?limit=1 HTTP 403
+Forbidden as expected: POST /api/v1/namespaces/resurge-lab/configmaps HTTP 403
+Found no known vulnerabilities and no adverse project statuses in 45 packages

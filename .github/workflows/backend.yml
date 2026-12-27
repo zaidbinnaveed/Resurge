@@ -20,5 +20,4 @@ jobs:
       - run: bash scripts/check-p01.sh --lab
         env:
           LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
-          RUN_REP04: ${{ github.event.pull_request.number == 7 && '1' || '0' }}
       - run: uv audit --locked

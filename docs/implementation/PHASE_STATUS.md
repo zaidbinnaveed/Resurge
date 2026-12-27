@@ -17,6 +17,12 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
 
+## P07-A resumed | replica and event transfer controls
+
+Owner resumed after the pause at 0ff12478399ad7474d2790de2d61c5fdc7cc0858. Retain that baseline and all 24 development cases as exposed. [Experiment register](../../research/README.md) records four fresh disposable Kubernetes studies, including failures. [REP-04](../../research/replica-04/results.md) closed this series at four correct, two abstentions and zero wrong among six deployments, versus two correct and four wrong for the original warning rule. Gates and scores from the different datasets are separate. The final experiment reproduced familiar mechanisms. Broader generalization, robust independent calibration and superiority remain unproven.
+
+Next use fresh incident groups with independently verified service identities, matched strong competing rules and diverse failure causes. Exclude all exposed groups, check replica ownership and suffix ambiguity, and test temporal conflicts, slow startup and TLS peer failures. No more fitting on REP-01 through REP-04. Independent benchmark eligibility and stronger local model hardware remain open. Keep PR 7 draft, P07 unfrozen and reserved labels isolated. No frontend or recovery permission changes.
+
 ## P07-A development replay | 2026-12-27 Karachi
 
 [Draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) remains open. Combined ranking achieved 22/24 joint hits with seven submissions below the internal evidence threshold. Requiring support gave 17/24 joint hits with zero wrong answers and seven abstentions. Strongest ablation 21/24. See [methods, adverse results and limitations](diagnostics/P07-A-cloud.md). No held-out scoring, action path, merge or phase acceptance.

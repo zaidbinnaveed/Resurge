@@ -27,6 +27,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 |REP-01 · 4bd0aa0f1e4791b7bc3baac679f0f6e43ee09436|[Locked rollout plan](replica-01/plan.json). Test invariance to healthy replica position.|[Measurements and adverse findings](replica-01/results.md). Separate kind experiment.|
 |REP-02 · 5e37e28d962fe70c71496bfe647a32085e10d60f|[Plan](replica-02/plan.json). Does checking partial readiness improve gated recall?|[Evidence](replica-02/results.md). Two supported hits versus zero for ordering alone. Same two joint hits as the direct rule with 46 extra reads. Reject efficiency claim.|
 |REP-03 / ef913eda21b2d05db76ccbdd07b0ccee00364167|[Plan](replica-03/plan.json). Can warning and YAML checks cut reads after a startup probe?|[Results](replica-03/results.md). Same 2/6 hits with 18 versus 58 reads, but higher CPU wall time. Warning histories conflate events.|
+|REP-04 / e0c1656d94f7301ffa280f2f28d73ea4ecbc5ae1|[Plan](replica-04/plan.json). Test same-event and TLS extraction independently.|[Ablation](replica-04/results.md). Four of six correct versus two, both misses withheld. One family explains all gains. Retain the specialist only for research.|
 
 ## Methods and integrity
 
