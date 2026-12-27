@@ -11,10 +11,15 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
+| [P07-A](phases/P07-A.md) | IN_PROGRESS — development audit |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P07-A development audit | 2026-12-27 Karachi
+
+Owner directive opens Research Rehabilitation and Algorithm Optimization. See [failure analysis and roadmap](phases/P07-A.md) and [literature](../benchmark-protocol.md). No freeze. First unconfigured pytest attempt failed with fixture errors and Windows temporary directory access denied. Rerun on the disposable PostgreSQL 16.2 fixture passed 95 tests in 37.48 s with domain coverage 100%, lint, format and strict typing green. Database stopped. Hosted integration pending. No runtime or authorization changes.
 
 ## P06 engineering acceptance | 2026-12-27 Karachi
 
