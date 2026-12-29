@@ -77,6 +77,13 @@ k wait --for=condition=Ready node --all --timeout=240s --request-timeout=260s
 k -n kube-system rollout status daemonset/calico-node --timeout=180s --request-timeout=200s
 k -n kube-system rollout status deploy/coredns --timeout=120s --request-timeout=150s
 kind load docker-image resurge-lab:local --name "$name"
+if [[ ${RUN_LEARN02:-0} == 1 && ${GITHUB_ACTIONS:-} == true ]]; then
+  k create namespace resurge-rollouts
+  k label namespace resurge-rollouts pod-security.kubernetes.io/enforce=restricted
+  k -n resurge-rollouts apply -f research/replica-01/fixture.yaml
+  .venv/bin/python scripts/learn02_lab.py "kind-$name"
+  k delete namespace resurge-rollouts --wait --timeout=100s
+fi
 if [[ ${RUN_REP04:-0} == 1 && ${GITHUB_ACTIONS:-} == true ]]; then
   k create namespace resurge-rollouts
   k label namespace resurge-rollouts pod-security.kubernetes.io/enforce=restricted
