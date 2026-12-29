@@ -1,6 +1,6 @@
 # RESURGE research register
 
-**P07-A resumed by owner on 2026-12-29.** See [LEARN-03](learn-03/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
+**P07-A resumed by owner on 2026-12-29.** See [LEARN-04](learn-04/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
 
 Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
 
@@ -49,3 +49,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 ## LEARN-03 | 2026-12-29 | 0403f53be19532b0067970622266e77139431b59
 
 [Protocol](learn-03/plan.md) and [diagnostics](learn-03/results.md). Enriched global logit 16/24 versus client-only 12/24 in a shifted disposable fixture. Boost 22/24 exploratory. Constant confidence failed. Retain instrumented research only, no promotion. All 24 batches exposed.
+
+## LEARN-04 | 2026-12-29 | 911f39658cc1e25e4dd7ac09b2f544652bd13276
+
+[Design](learn-04/plan.md) and [diagnostics](learn-04/results.md). Boost plus refusal check 26/30 against 29/30 direct. Adaptive matched random at 20/30 with higher latency. Reject learning superiority and confidence gate. All 40 batches exposed.
