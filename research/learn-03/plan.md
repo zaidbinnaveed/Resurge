@@ -1,0 +1,15 @@
+# LEARN-03 | 2026-12-29 | Acquisition and analysis design
+
+Parent 082eead48b8df422a3d9e2a95bd4a282889d3f44. LEARN-02 confused CPU with disk and delay with loss. Test whether independently measured mechanism channels improve all-case joint accuracy compared with the same learner using only client symptoms. No historical cohorts or confirmation. No LLM, remediation access or runtime promotion.
+
+## Hosted acquisition
+
+One disposable kind job, existing deny-all namespace and scoped fixture identity. Seed 703. Use 24 sequential configurations with four randomized concurrent pod trials per configuration. Each pod has two independently limited service containers, one randomized target. Each service executes 24 baseline operations then 24 challenge operations. Fresh pod and emptyDir per trial. Count the batch as the uncertainty unit. One shared node, one image, repeated mechanisms and a common generator limit independence.
+
+First ten batches train, next four develop, next four calibrate, last six validate once with shifted CPU quota, workload and challenge range. Keep all channels and both services together. Abort incomplete batches, preserve failures, no resampling poor outcomes. Twelve-minute acquisition budget plus setup and teardown. Internal truth stays outside scoring features. Publish only numeric observations and disposable generator plan.
+
+CPU adds bounded compute under quota. Disk adds synchronous writes to bounded scratch. Neither implies exhaustion. Loopback UDP responder adds delay or suppresses replies, with baseline jitter and random omissions. These are application emulations. Timeouts, retries and RTT include scheduler effects. No kernel network injection, host counters or privileged instrumentation. Cgroup CPU usage, throttle duration and events, process storage bytes, sync duration and UDP outcomes supplement elapsed time, operation duration and failed attempts. No inference of physical queue depth, host I/O wait, TCP retransmits or device saturation from these proxies.
+
+## Analysis lock
+
+Each trial has eight joint hypotheses. Fit logistic, random forest, gradient boosting and pairwise models. Select on development joint accuracy with ties in that order. Use the selected architecture for matched symptom-only versus enriched global ranking. Compare strict staging, direct mechanism changes, hybrid contradiction checks and deterministic budgeted acquisition. Compare raw and enriched inputs on the same cases. No tuning on calibration or validation. Fit sigmoid confidence on calibration batches only. Report recall at 1/3/5, per-fault accuracy, component and fault marginals, confusion, Brier, ECE, risk at 25/50/75% coverage with fractional ties, fixed .8 abstention, read groups, training and inference resources. Primary paired contrast enriched minus symptoms, 4000 paired batch bootstrap draws, seed 703. Require at least ten points and lower 95% bound above zero for evidence of improvement in this fixture. Report relative to the strongest comparator too. No deployment or external superiority claims. One fit grid plus deterministic repeat. Lock exact model source before scoring.

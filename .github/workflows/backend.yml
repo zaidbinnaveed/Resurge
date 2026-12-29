@@ -19,5 +19,6 @@ jobs:
           enable-cache: false
       - run: bash scripts/check-p01.sh --lab
         env:
+          RUN_LEARN03: "1"
           LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: uv audit --locked
