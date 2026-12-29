@@ -1,6 +1,6 @@
 # RESURGE research register
 
-**P07-A resumed by owner on 2026-12-29.** See [LEARN-01](learn-01/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
+**P07-A resumed by owner on 2026-12-29.** See [LEARN-02](learn-02/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
 
 Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
 
@@ -41,3 +41,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 ## LEARN-01 | 2026-12-29 | 7d83f20215328e618465a082eb0e161e7f344bb6
 
 [Plan](learn-01/plan.md) and [diagnostics](learn-01/results.md). Reject learned metric fusion for transfer. Selected joint hits 25/125 against 30/125. Sock Shop is exposed.
+
+## LEARN-02 | 2026-12-29 | 138edfc3510975917c2b15801932db2c00524adb
+
+[Plan](learn-02/plan.md) and [diagnostics](learn-02/results.md). Two-stage logit 46/125 against anomaly 31/125 on Train Ticket. Lower bound negative, calibration unreliable. Reject promotion and retire TT. SS contributes exposed development-side data only.
