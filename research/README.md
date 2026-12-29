@@ -1,6 +1,6 @@
 # RESURGE research register
 
-**P07-A paused by owner.** [Continuation instructions](HANDOFF.md) supersede earlier handoffs. The latest experimental checkpoint is `bf6fb4667cce79010fafd4669663f4d8ae65ce62`. REP-01 through REP-04 are closed to further tuning. Await explicit authorization.
+**P07-A resumed by owner on 2026-12-29.** See [LEARN-01](learn-01/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
 
 Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
 
@@ -37,3 +37,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 - [Development selection](manifests/development.json), [cache hashes](manifests/p07a-observations.csv), [evaluator hashes](manifests/p07a-evaluator.json), [ReAct pins](manifests/react.json), [model parameters](manifests/low-memory.json). No reserved labels, raw traces or credentials in Git.
 - [CLOUD-01 reproduction, uncertainty and limitations](../docs/implementation/diagnostics/P07-A-cloud.md). Screen score per pair is the maximum matching rule weight. Direct mechanism findings precede fallback ranking. Relative latency uses max(current / max(1 ms, normal)). The gate requires a single finding with at least two distinct facets. It estimates no probability. Version-specific constants live in the referenced scripts.
 - Before a new evaluation, record eligibility, grouped assignment, duplicate checks, metrics, resource limits, planned contrasts and rejection criteria. Lock source before measuring. Retire exposed validation groups from further independent claims. Each follow-up must append its ID, SHA, hypothesis, configuration, outcomes, costs, failures, limitations and retention decision. Confirmatory data remain inaccessible during optimization. No research prediction authorizes remediation.
+
+## LEARN-01 | 2026-12-29 | 7d83f20215328e618465a082eb0e161e7f344bb6
+
+[Plan](learn-01/plan.md) and [diagnostics](learn-01/results.md). Reject learned metric fusion for transfer. Selected joint hits 25/125 against 30/125. Sock Shop is exposed.

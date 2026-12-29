@@ -1,6 +1,6 @@
 # P07-A continuation after REP-04
 
-**Paused. Wait for explicit owner authorization.** A change of date does not authorize work. This handoff supersedes earlier status notes, including the local audit handoff. No scheduled restart.
+**Historical pause lifted by the owner on 2026-12-29.** The instructions below describe the REP-04 handoff. Follow the [learning register](README.md) for new work. Keep confirmation sealed.
 
 Keep [draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) on `phase/p07-a-research`. The experimental reference is [bf6fb46](https://github.com/zaidbinnaveed/Resurge/commit/bf6fb4667cce79010fafd4669663f4d8ae65ce62). Later handoff documentation does not change the experiment. Preserve the original [24-case reference](https://github.com/zaidbinnaveed/Resurge/commit/0ff12478399ad7474d2790de2d61c5fdc7cc0858).
 

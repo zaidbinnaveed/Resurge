@@ -42,3 +42,7 @@ Reported findings only. No paper score below is a matched RESURGE comparison. Co
 |[Calibration](https://arxiv.org/abs/1706.04599) and [selective classification](https://arxiv.org/abs/1705.08500)|Temperature scaling and risk-controlled rejection. Nearly 60% coverage at 2% top-five ImageNet error in the latter work.|Need disjoint labeled calibration groups and model scores. Temperature scaling cannot fix a missing hypothesis. Measure transfer and risk at common coverage.|
 
 Outstanding before freeze are repository-level reproduction checks, compute measurements, evaluation parity and independent calibration. No novelty inference from this register.
+
+## Learning review | 2026-12-29
+
+[Lu et al., Beyond Fault Localization, v2](https://arxiv.org/abs/2608.21310) examines the evidence and propagation route behind an agent's answer. For LEARN-01, a correct service-mechanism pair cannot establish evidence closure. Future tool experiments must retain acquisition trajectories. [RCAEval RE1](https://zenodo.org/records/14590730) provides a separate cross-application test of metric ranking. Its public cases cannot establish prospective reliability.

@@ -11,7 +11,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| [P07-A](phases/P07-A.md) | PAUSED — [owner authorization required to resume](../../research/HANDOFF.md) |
+| [P07-A](phases/P07-A.md) | Active research, 2026-12-29. [LEARN-01](../../research/learn-01/results.md). Draft PR 7, no freeze or frontend. |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
