@@ -1,6 +1,10 @@
 # RESURGE research register
 
-**P07-A resumed by owner on 2026-12-29.** See [EVID-01](evid-01/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
+**P07-A consolidated on 2026-12-30.** [Owner-approved scope freeze](../docs/adr/0008-release-scope.md) and [research report](consolidation.md). EVID-01 remains the last executed experiment. EVID-02 is cancelled. The entries below preserve historical decisions.
+
+## Consolidation | ffe6620 to owner review
+
+[Reference selection](p07-reference.md) retains CLOUD-01-12 hybrid, CLOUD-01-11 relative and CLOUD-01-13 gate-hybrid. The 91.67% JRA is development only. Machine learning superiority was not demonstrated. No experiments repeated. Confirmation requires an independent manifest, a separate evaluation lock and owner approval.
 
 Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
 

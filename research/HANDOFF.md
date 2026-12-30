@@ -1,4 +1,12 @@
-# P07-A | EVID-01 stopped for owner review | 2026-12-30
+# P07-A | Consolidated for owner review | 2026-12-30
+
+Follow [ADR 0008](../docs/adr/0008-release-scope.md), the [consolidated report](consolidation.md) and [P07 reference record](p07-reference.md). The scope freeze cancels EVID-02, all further training and exploratory extensions. Preserve the feasibility documents. Do not reopen retired cohorts. Remain on phase/p07-a-research in draft PR 7.
+
+Next is the single P07 confirmation gate. Independent eligibility has not been established. No reserved access, execution or merge is approved. No benchmark outcome reopens research. Earlier directions below are historical only.
+
+---
+
+## Historical EVID-01 handoff | 2026-12-30
 
 [Results](evid-01/results.md) and [protocol](evid-01/plan.md). Keep Draft PR #7 on phase/p07-a-research. P00 through P06 remain accepted. Neither P07 freeze nor another investigation is authorized by these results. All prior development and validation cohorts, including the two EVID-01 applications, are exposed. No reserved labels or confirmatory runs. The learning superiority hypothesis remains unsupported. No training without compelling justification and explicit owner approval. No frontend, merge, promotion or permission change.
 

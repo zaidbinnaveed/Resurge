@@ -11,11 +11,15 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| [P07-A](phases/P07-A.md) | Research paused for owner review, 2026-12-30. [LEARN-01](../../research/learn-01/results.md), [LEARN-02](../../research/learn-02/results.md), [LEARN-03](../../research/learn-03/results.md), [LEARN-04](../../research/learn-04/results.md), [LEARN-05](../../research/learn-05/results.md) and [LEARN-06](../../research/learn-06/results.md). Training stopped. [EVID-01](../../research/evid-01/results.md) missed coverage. Draft PR 7, no freeze or frontend. |
-| P07 | NOT_STARTED |
+| [P07-A](phases/P07-A.md) | [Consolidated](../../research/consolidation.md) for owner review on draft PR 7. [Scope frozen](../adr/0008-release-scope.md). No further exploration. |
+| P07 | [Reference selected](../../research/p07-reference.md). Independent split unverified. No evaluation lock or reserved execution authorization. |
 | P08 | NOT_STARTED |
-| P09 | NOT_STARTED |
+| P09 | Scope reduced to CLI, API and existing visuals. No frontend implementation. Rubric pending. |
 | P10 | NOT_STARTED |
+
+## P07-A | Owner-approved consolidation | 2026-12-30
+
+[Input checkpoint ffe6620](https://github.com/zaidbinnaveed/Resurge/commit/ffe662085b97af4f447ad78fc227c72ce78b3d87) passed [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/52726150688) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/52726150401). The [register](../../research/README.md) preserves the pre-freeze record. EVID-02 implementation and acquisition cancelled. No experiments repeated or runtime changes. See [consolidation checks](diagnostics/P07-A-consolidation.md). Earlier status entries below are historical.
 
 ## P07-A | EVID-01 | 2026-12-30
 
