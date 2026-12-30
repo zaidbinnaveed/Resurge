@@ -1,16 +1,14 @@
 """Private journal or transaction service and pod-local TCP dependency."""
 
-import json
 import os
 import random
 import socket
 import sqlite3
 import struct
-import zlib
 import threading
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from statistics import median
 
 

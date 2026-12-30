@@ -6,6 +6,7 @@ import random
 import tempfile
 import time
 from pathlib import Path
+
 from learn06_probe import trial
 
 
@@ -22,17 +23,17 @@ def plan():
         ]
         rng.shuffle(cells)
         for j, (fault, condition) in enumerate(cells):
-            yield dict(
-                seed=706000 + block * 1000 + j * 10,
-                style=style,
-                split=split,
-                fault=fault,
-                condition=condition,
-                target=rng.randrange(2),
-                weak=rng.random() < 0.35,
-                load=rng.choice([0.4, 0.8, 1.3]),
-                decoy=rng.randrange(2),
-            )
+            yield {
+                "seed": 706000 + block * 1000 + j * 10,
+                "style": style,
+                "split": split,
+                "fault": fault,
+                "condition": condition,
+                "target": rng.randrange(2),
+                "weak": rng.random() < 0.35,
+                "load": rng.choice([0.4, 0.8, 1.3]),
+                "decoy": rng.randrange(2),
+            }
 
 
 if __name__ == "__main__":
