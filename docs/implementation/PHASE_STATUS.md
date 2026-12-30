@@ -19,7 +19,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 
 ## P07-A | EVID-01 | 2026-12-30
 
-Protocol 9b2fe7a and sealed captures aacd660. [Results](../../research/evid-01/results.md) and [cumulative diagnostics](../../research/evid-01/diagnostics.md). No superiority. BEDI missed six masked timing cases relative to adaptive direct. Validation retired. Stop for review on draft PR 7. [EVID-02](../../research/evid-02/proposal.md) is a proposal only. P07-A remains paused. The prior pauses below are historical. P07 confirmation remains sealed.
+Protocol 9b2fe7a and sealed captures aacd660. [Results](../../research/evid-01/results.md) and [cumulative diagnostics](../../research/evid-01/diagnostics.md). No superiority. BEDI missed six masked timing cases relative to adaptive direct. Validation retired. Stop for review on draft PR 7. [EVID-02 feasibility review](../../research/evid-02/feasibility.md) completed under limited authorization. [Candidate protocol](../../research/evid-02/protocol-candidate.md) awaits owner review. Acquisition and scoring blocked. P07-A remains paused. The prior pauses below are historical. P07 confirmation remains sealed.
 
 ## P07-A pause following REP-04
 

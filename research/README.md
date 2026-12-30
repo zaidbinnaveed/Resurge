@@ -69,3 +69,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 ## EVID-02 | Proposal only | 2026-12-30
 
 [Substitutable corroboration under incomplete telemetry](evid-02/proposal.md). P07-A remains paused. No protocol lock, implementation, acquisition, evaluation or training. Owner review required before feasibility work. EVID-01 remains the last completed checkpoint.
+
+## EVID-02 | Feasibility review only | 2026-12-30
+
+[Assessment, source pins and research citations](evid-02/feasibility.md) and [candidate protocol for owner approval](evid-02/protocol-candidate.md). Four source lineages identified. Missing independent witnesses, unconfirmed reviewers, workload and budget risk block launch. Candidate M is a proposed machine-checked screen only. No new experiment, implementation, validation or freeze. EVID-01 remains the last completed experiment.
