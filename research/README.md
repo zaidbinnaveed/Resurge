@@ -1,6 +1,6 @@
 # RESURGE research register
 
-**P07-A resumed by owner on 2026-12-29.** See [LEARN-05](learn-05/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
+**P07-A resumed by owner on 2026-12-29.** See [LEARN-06](learn-06/results.md). REP-01 through REP-04 remain closed. No freeze, merge, frontend, remediation or confirmatory execution.
 
 Append new identifiers and corrections. Preserve original outcomes and distinguish development, calibration, independent validation and owner-authorized confirmation. A commit identifies the source or the earliest available recording checkpoint for retrospective entries. No retroactive claim of preregistration.
 
@@ -57,3 +57,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 ## LEARN-05 | 2026-12-29 | 88affd08fc2baa366ba2ac5ef897b398c79e2db2
 
 [Protocol](learn-05/plan.md) and [results](learn-05/results.md). Selective 94/144 versus direct 95/144, preassigned difficult subset 62/108 versus 64/108. Opposite platform effects. Noninferiority and improvement criteria missed. Reject promotion and retire both validation cohorts.
+
+## LEARN-06 | 2026-12-30 | 9b6416e
+
+[Protocol](learn-06/plan.md) and [results](learn-06/results.md). Matched Windows and Linux workloads reproduced the transport divergence. Targeted 98/144 versus corroboration 106/144, challenge 66/108 versus 74/108. All gates for practical coverage failed. Retire validation and stop training.
