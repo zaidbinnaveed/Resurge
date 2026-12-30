@@ -65,3 +65,7 @@ Append new identifiers and corrections. Preserve original outcomes and distingui
 ## EVID-01 | 2026-12-30 | 9b2fe7a protocol, aacd660 observations
 
 [Protocol](evid-01/plan.md), [results](evid-01/results.md), [diagnostics](evid-01/diagnostics.md) and [replay](evid-01/reproduction.md). Six Linux jobs with two new applications. BEDI 95/132 joint versus 101/132 for enhanced and adaptive direct. Zero observed false alarms and false healthy, 13 unknown and 24 unresolved faulty. Coverage missed the locked gate. All cases retired. Stop for owner review. Learning superiority remains unsupported. The Cloud-OpsBench development scores, LEARN-06 and EVID-01 have different populations and scoring contracts. Never pool them.
+
+## EVID-02 | Proposal only | 2026-12-30
+
+[Substitutable corroboration under incomplete telemetry](evid-02/proposal.md). P07-A remains paused. No protocol lock, implementation, acquisition, evaluation or training. Owner review required before feasibility work. EVID-01 remains the last completed checkpoint.
