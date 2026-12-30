@@ -1,3 +1,11 @@
+# P07-A | EVID-01 stopped for owner review | 2026-12-30
+
+[Results](evid-01/results.md) and [protocol](evid-01/plan.md). Keep Draft PR #7 on phase/p07-a-research. P00 through P06 remain accepted. Neither P07 freeze nor another investigation is authorized by these results. All prior development and validation cohorts, including the two EVID-01 applications, are exposed. No reserved labels or confirmatory runs. The learning superiority hypothesis remains unsupported. No training without compelling justification and explicit owner approval. No frontend, merge, promotion or permission change.
+
+The single candidate failure worth revisiting is missing application RTT despite direct peer delay and a concordant client breach. A substitution rule must first distinguish local contention and unrelated concurrent delay on independent codebases. Require a new source and owner review of value, cost, power and criteria before acquisition. Compare with adaptive direct at matched read cost. This is a proposal only. No change to broker authority. For verification use [archived accounting and replay](evid-01/reproduction.md).
+
+---
+
 # P07-A continuation after REP-04
 
 **Historical pause lifted by the owner on 2026-12-29.** The instructions below describe the REP-04 handoff. Follow the [learning register](README.md) for new work. Keep confirmation sealed.

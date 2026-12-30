@@ -11,11 +11,15 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| [P07-A](phases/P07-A.md) | Active research, 2026-12-29. [LEARN-01](../../research/learn-01/results.md), [LEARN-02](../../research/learn-02/results.md), [LEARN-03](../../research/learn-03/results.md), [LEARN-04](../../research/learn-04/results.md) [LEARN-05](../../research/learn-05/results.md) and [LEARN-06](../../research/learn-06/results.md). Training stopped 2026-12-30. Draft PR 7, no freeze or frontend. |
+| [P07-A](phases/P07-A.md) | Research paused for owner review, 2026-12-30. [LEARN-01](../../research/learn-01/results.md), [LEARN-02](../../research/learn-02/results.md), [LEARN-03](../../research/learn-03/results.md), [LEARN-04](../../research/learn-04/results.md), [LEARN-05](../../research/learn-05/results.md) and [LEARN-06](../../research/learn-06/results.md). Training stopped. [EVID-01](../../research/evid-01/results.md) missed coverage. Draft PR 7, no freeze or frontend. |
 | P07 | NOT_STARTED |
 | P08 | NOT_STARTED |
 | P09 | NOT_STARTED |
 | P10 | NOT_STARTED |
+
+## P07-A | EVID-01 | 2026-12-30
+
+Protocol 9b2fe7a and sealed captures aacd660. [Results](../../research/evid-01/results.md) and [cumulative diagnostics](../../research/evid-01/diagnostics.md). No superiority. BEDI missed six masked timing cases relative to adaptive direct. Validation retired. Stop for review on draft PR 7. The prior pauses below are historical. P07 confirmation remains sealed.
 
 ## P07-A pause following REP-04
 
