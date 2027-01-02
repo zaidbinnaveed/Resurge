@@ -21,3 +21,5 @@ jobs:
         env:
           LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: uv audit --locked
+      - name: Inventory vulnerabilities in the two application stack images
+        run: bash scripts/scan-images.sh
