@@ -17,7 +17,15 @@ jobs:
         with:
           version: "0.14.0"
           enable-cache: false
-      - run: bash scripts/check-p01.sh --lab
+      - name: Run the isolated lab and validate the P09 walkthrough
+        shell: bash
+        run: |
+          set -euo pipefail
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          bash scripts/check-p01.sh --lab | tee "$log"
+          python3 -I scripts/demo.py --log "$log" --revision "$LAB_REVISION" > artifacts/P09-demo.txt
+          cat artifacts/P09-demo.txt
         env:
           LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: uv audit --locked
@@ -30,3 +38,12 @@ jobs:
           path: artifacts/p08/
           if-no-files-found: error
           retention-days: 30
+      - name: Publish the checked walkthrough
+        shell: bash
+        run: |
+          {
+            echo '## P09 system demonstration'
+            echo '```text'
+            cat artifacts/P09-demo.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

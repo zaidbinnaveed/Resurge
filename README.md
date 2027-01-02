@@ -1,5 +1,7 @@
 # RESURGE
 
+Run **`python -I scripts/demo.py`** for the offline [P09 walkthrough](docs/implementation/phases/P09-demonstration.md). Follow a payment outage from the first alert to a verified recovery and a deliberate refusal to close. The backend Actions summary shows fresh measurements for each successful lab run.
+
 [P08 validation and recovery runbook](docs/implementation/phases/P08-validation.md) · [Engineering evidence](docs/implementation/diagnostics/P08-acceptance.md) · [API v1 contract](tests/contracts/openapi.json)
 
 Use a fresh disposable Compose project for the pinned PostgreSQL 17 Alpine fixture. It uses a separate volume. Existing Debian volumes are not migrated automatically.

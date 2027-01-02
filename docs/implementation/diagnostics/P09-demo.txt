@@ -1,0 +1,29 @@
+RESURGE    /    PAYMENT SELECTOR    /    ISOLATED LAB
+Revision 6c24630423278d8e1211629c6ae3f18a7de75c7b
+
+01   CLI AND API    |    separate replay fixture
+     Create -> queue -> worker -> diagnosed -> evidence and audit
+     CLI 1630.8 ms    100 serial reads    p95 2.686 ms
+     Anonymous read 401    Auditor cancellation 403
+
+02   OBSERVATION    |    gateway -> checkout -> payment
+     Each trial    5 healthy requests -> 3 HTTP 503s -> 5 restored
+     2 alerts -> 1 incident    BEDI abstained in all four outages.
+     Two references showed symptoms. The mechanism remained unknown.
+
+03   RECOVERY    |    separately authorized selector correction
+     Reader denied cross-namespace access and ConfigMap creation.
+     Admission rejected a substituted revision on every trial.
+
+ Run     Observe        Total    Verifier            Decision
+  1      7.874 s     17.207 s    receipt-v1          recovered
+  2      7.857 s     17.215 s    receipt-v1          recovered
+  3      7.907 s     17.214 s    receipt-v1          recovered
+  4      7.817 s     17.174 s    reject-control-v1   escalated
+
+04   WHY TRIAL 4 STAYED OPEN
+     Functional checks passed. The rejection control withheld closure.
+     Emergency stop blocked redispatch after role revocation.
+
+     Timings include probe scheduling. These trials establish no
+     independent diagnostic accuracy or production authorization.
