@@ -4,7 +4,7 @@
 
 ## Patched checkpoint
 
-At [2220fd8](https://github.com/zaidbinnaveed/Resurge/commit/2220fd8f9e112bd279bf5e5b9e1b8b58559eb4c3), [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414411) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414383/job/165105480324) passed on fresh hosted infrastructure. The [CycloneDX bundle](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414383/artifacts/18472290640) has archive SHA-256 2130de826e3b252a4b349842c3bbff2edd3a5475779e6aec3adce4c19f689ab1 and 30-day retention.
+At [2220fd8](https://github.com/zaidbinnaveed/Resurge/commit/2220fd8f9e112bd279bf5e5b9e1b8b58559eb4c3), [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414411) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414383/job/165105480324) passed on fresh hosted infrastructure. The [CycloneDX bundle](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414383) (artifact 18472290640, subject to sign-in and retention) has archive SHA-256 2130de826e3b252a4b349842c3bbff2edd3a5475779e6aec3adce4c19f689ab1 and 30-day retention.
 
 - All 114 tests passed in 12.70 seconds. Domain branch-inclusive coverage was 100%. No known vulnerabilities were reported for 45 locked Python packages.
 - CLI elapsed time was 1,292.3 ms. For 100 serial reads, median was 1.708 ms, p95 was 1.794 ms and maximum was 1.943 ms. Server CPU delta was 0.110 seconds and maximum sampled RSS was 84,762,624 bytes. The node snapshot was 9.78% CPU and 1.58 GiB.
