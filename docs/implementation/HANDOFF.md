@@ -1,8 +1,8 @@
 # Handoff
 
-**2027-01-02** ? [P07 disposition](../../research/p07-disposition.md). Confirmation is infeasible under the power and separation criteria. Approval C remains withheld. The owner accepted closure and authorized P08 engineering validation on a separate branch. Keep PR 7 in draft.
+**2027-01-02** — [P08 acceptance evidence](diagnostics/P08-acceptance.md) and [runbook](phases/P08-validation.md). Stop before P09. Review the three residual high advisories and demonstration scope with the owner. Keep draft PR 8 stacked on draft PR 7 until the latter lands. Retarget and recheck before any owner-directed merge.
 
-Current direction follows [ADR 0008](../adr/0008-release-scope.md) and the [research handoff](../../research/HANDOFF.md). P07-A consolidation is ready for review. P07 execution remains sealed.
+Current direction follows [ADR 0008](../adr/0008-release-scope.md) and the [accepted scientific closure](../../research/p07-disposition.md). No research is reopened.
 
 ## Historical P06 handoff
 

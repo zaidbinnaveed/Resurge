@@ -1,5 +1,32 @@
 # P08 | Engineering acceptance evidence
 
+**Ready for owner review of the bounded CLI/API demonstration. Hold P09 until residual risk and scope are accepted.** No production or release approval is implied.
+
+## Patched checkpoint
+
+At [2220fd8](https://github.com/zaidbinnaveed/Resurge/commit/2220fd8f9e112bd279bf5e5b9e1b8b58559eb4c3), [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414411) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414383/job/165105480324) passed on fresh hosted infrastructure. The [CycloneDX bundle](https://github.com/zaidbinnaveed/Resurge/actions/runs/53313414383/artifacts/18472290640) has archive SHA-256 2130de826e3b252a4b349842c3bbff2edd3a5475779e6aec3adce4c19f689ab1 and 30-day retention.
+
+- All 114 tests passed in 12.70 seconds. Domain branch-inclusive coverage was 100%. No known vulnerabilities were reported for 45 locked Python packages.
+- CLI elapsed time was 1,292.3 ms. For 100 serial reads, median was 1.708 ms, p95 was 1.794 ms and maximum was 1.943 ms. Server CPU delta was 0.110 seconds and maximum sampled RSS was 84,762,624 bytes. The node snapshot was 9.78% CPU and 1.58 GiB.
+- Four observation intervals ranged from 7.790 to 7.917 seconds. End-to-end adjudication took 17.146 to 17.216 seconds. All four diagnostic paths abstained. Three independent receipt checks accepted recovery and one rejection control escalated. No unauthorized effect was observed in these trials.
+
+|Image|Critical|High|Medium|Low|Negligible|
+|---|---:|---:|---:|---:|---:|
+|Lab|0|6|44|2|2|
+|PostgreSQL|0|5|3|0|0|
+
+Grype listed no fixed version for any high match. Eleven matches correspond to three advisories. This assessment applies only to these disposable workloads.
+
+- [BusyBox advisory](https://nvd.nist.gov/vuln/detail/cve-2026-157324) concerns httpd CGI handling. Neither fixture starts BusyBox httpd or CGI.
+- [OpenSSL advisory](https://www.cve.org/CVERecord?id=CVE-2026-120664) concerns certificate validation with permissive error handling. Neither fixture configures a permissive verification callback. Keep the database on loopback and synthetic services inside the lab. Reassess before exposing TLS endpoints.
+- [SQLite advisory](https://nvd.nist.gov/vuln/detail/cve-2026-159452) concerns FTS5 processing. The synthetic service and probe do not consume SQLite files. The host broker journal is outside these image scans.
+
+No affected execution or authorization path was identified in this scope. The libraries remain flagged. Request explicit owner acceptance, rebuild when fixes arrive and review lower-severity matches before release. The scan excludes infrastructure images and host packages. Package updates, scanner feeds and runner versions can change between runs.
+
+## Section 15 review
+
+The [operator runbook](../phases/P08-validation.md) covers API contracts, migrations, backup, cleanup and build provenance. The domain test enumerates allowed and denied pairs. The remaining sections record auth, network, broker and verification checks. CPU replay and lab telemetry are separate demonstrations. ADR 0008 and the accepted P07 closure document why there is no independent benchmark result. No algorithm, prompt or scorer changed. The [course mapping](../COURSE_REQUIREMENTS.md) remains provisional pending the official rubric. Final release pinning, clean release-candidate reproduction and owner approval remain outstanding.
+
 ## Scope and provenance
 
 The [P07 closure](../../../research/p07-disposition.md) on [draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) passed [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307401875) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307401869) at 59c0458. Its 113 tests passed in 11.19 seconds. Independent generalization remains unknown.
