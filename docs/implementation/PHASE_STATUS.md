@@ -12,8 +12,8 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
 | [P07-A](phases/P07-A.md) | [Consolidated](../../research/consolidation.md) for owner review on draft PR 7. [Scope frozen](../adr/0008-release-scope.md). No further exploration. |
-| P07 | [Reference selected](../../research/p07-reference.md). Independent split unverified. No evaluation lock or reserved execution authorization. |
-| P08 | NOT_STARTED |
+| P07 | [INELIGIBLE](../../research/p07-disposition.md). Owner accepted closure. No independent result. |
+| P08 | Engineering validation authorized. |
 | P09 | Scope reduced to CLI, API and existing visuals. No frontend implementation. Rubric pending. |
 | P10 | NOT_STARTED |
 

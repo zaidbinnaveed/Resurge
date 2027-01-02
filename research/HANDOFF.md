@@ -1,8 +1,10 @@
-# P07-A | Consolidated for owner review | 2026-12-30
+# P07 | Ineligible for confirmation | 2027-01-02
+
+[Final disposition and protocol](p07-disposition.md) supersede the [readiness draft](p07-confirmation.md). The required power exceeds the published family ceiling. No independent evaluation was run. Approval C remains withheld. Preserve [pins](p07-proposed-pins.json) and keep PR 7 in draft.
 
 Follow [ADR 0008](../docs/adr/0008-release-scope.md), the [consolidated report](consolidation.md) and [P07 reference record](p07-reference.md). The scope freeze cancels EVID-02, all further training and exploratory extensions. Preserve the feasibility documents. Do not reopen retired cohorts. Remain on phase/p07-a-research in draft PR 7.
 
-Next is the single P07 confirmation gate. Independent eligibility has not been established. No reserved access, execution or merge is approved. No benchmark outcome reopens research. Earlier directions below are historical only.
+The owner accepted scientific closure and authorized P08 engineering validation. No reserved access or merge. Earlier directions below are historical only.
 
 ---
 

@@ -1,0 +1,55 @@
+{
+  "status": "PROPOSED_BLOCKED",
+  "reserved_access": false,
+  "execution": false,
+  "source": "0ff12478399ad7474d2790de2d61c5fdc7cc0858",
+  "tree": "660e4a297242c859219a29744ae1aa4094c63f5c",
+  "git_content_sha256": {
+    "pyproject.toml": "57570778a328eb85eb582179b40c6b9a0537ce5778df15243cdd3ef702a2e6d1",
+    "uv.lock": "cf7851be7903b16b626c100f0cf3252083f1218a8ab4bdbb8b6df4c921d2907d",
+    "scripts/p07a.py": "eda91de2cd5cd4ea281a404698a07ff9932a7c525edbfe2162e5ba421e199fab",
+    "scripts/p07a_policy.py": "8d8c217098950a063711f94cefebe75531b73159aef73cf7887655dd8ddc2b90",
+    "scripts/p07a_models.py": "e1bac43870bbdf20db531b4c6dd7d4aee6acc4f2f6c486ada604c30248d25f8f",
+    "scripts/p07a_report.py": "bdef8589245c784d62255ee64275378b78b34cfa0ff23bb98983358a5d7d1bb5",
+    "scripts/prepare_replay.py": "60a9ef6315eaa3b95f325b4572ef63a947ea6990b65d956a7ab359425c143f2e",
+    "scripts/prepare_p07a.py": "36a31d6239218e1f55a2160f6bdbc10b21b3bf0a949c73b45e03aa72a1d41404",
+    "scripts/score_replay.py": "0e98de3c743f30be1391748a2e149b7555d81ce8dbf5b71d9f4b2589567b95fd",
+    "scripts/check_parity.py": "2d9224e9e09f14b617e19f469d98d287fac8d57f7ed3a4f410934051df35ae11",
+    "research/manifests/development.json": "9ed9438b36d22b8ae2509072cea7c11cf8ae2288bc0240bed8ae68947ed9ce2a",
+    "research/manifests/low-memory.json": "f9286a89b49a3cd7645b8c022b6074c49917a7243e054b4085f96ceb8b6a080b",
+    "research/manifests/p07a-evaluator.json": "656164ddb869cf5238ac7632a6bedd1a811da48a7572d1a73ff82a207a23250c",
+    "research/manifests/p07a-observations.csv": "0d616e301392b637a65d23bfe7b7745557c39722ea755cdfcda274b317c2059e",
+    "research/manifests/react.json": "c6c0d1a4710906eef2d4ae411d07586746a2db8c3bacf9f42bbe6a726dbd897a"
+  },
+  "upstream": "a38ef39616e1d1dfaa497948eb140ce5d58223cc",
+  "runtime": "CPython 3.12.16 Windows x86_64",
+  "arms": [
+    "hybrid",
+    "relative",
+    "gate-hybrid"
+  ],
+  "primary": "hybrid minus relative all-case JRA at rank 1",
+  "bootstrap": {
+    "generator": "random.Random(701).randrange",
+    "draws": 10000,
+    "quantiles": [
+      0.025,
+      0.975
+    ]
+  },
+  "required_before_lock": {
+    "access_basis": null,
+    "reviewer_attestation": null,
+    "exposure_ledger": null,
+    "split_report": null,
+    "eligible_manifest": null,
+    "group_map": null,
+    "adapter": null,
+    "analysis_code": null,
+    "parity_report": null,
+    "runtime_image": null,
+    "hardware": null,
+    "power_report": null,
+    "owner_lock_approval": null
+  }
+}

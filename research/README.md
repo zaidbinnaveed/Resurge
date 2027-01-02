@@ -1,5 +1,7 @@
 # RESURGE research register
 
+**Owner accepted [P07 closure](p07-disposition.md) on 2027-01-02.** Independent confirmation is ineligible. The [development reproduction](p07_verify.py) verifies historical totals only.
+
 **P07-A consolidated on 2026-12-30.** [Owner-approved scope freeze](../docs/adr/0008-release-scope.md) and [research report](consolidation.md). EVID-01 remains the last executed experiment. EVID-02 is cancelled. The entries below preserve historical decisions.
 
 ## Consolidation | ffe6620 to owner review
