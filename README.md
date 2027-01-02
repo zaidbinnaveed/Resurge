@@ -1,5 +1,9 @@
 # RESURGE
 
+[P08 validation and recovery runbook](docs/implementation/phases/P08-validation.md) · [Engineering evidence](docs/implementation/diagnostics/P08-acceptance.md) · [API v1 contract](tests/contracts/openapi.json)
+
+Use a fresh disposable Compose project for the pinned PostgreSQL 17 Alpine fixture. It uses a separate volume. Existing Debian volumes are not migrated automatically.
+
 A research project on evidence-driven Kubernetes diagnosis and independently verified recovery in a disposable lab. P00 through P06 are accepted engineering milestones. [P07-A consolidation](research/consolidation.md) records the research findings and limitations. The selected Cloud-OpsBench candidate achieved 22/24 on exposed development cases. [P07 closed as ineligible](research/p07-disposition.md) because the independent group ceiling fails the power requirement. Generalization remains unverified. See the [owner-approved release scope](docs/adr/0008-release-scope.md).
 
 Read the [blueprint](RESURGE_Master_Engineering_Blueprint_2026-2027.md), [ledger](docs/implementation/PHASE_STATUS.md), [decisions](docs/adr/0001-foundation.md) and [evaluation draft](docs/benchmark-protocol.md).
