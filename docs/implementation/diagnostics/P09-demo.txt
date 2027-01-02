@@ -1,9 +1,9 @@
 RESURGE    /    PAYMENT SELECTOR    /    ISOLATED LAB
-Revision 6c24630423278d8e1211629c6ae3f18a7de75c7b
+Revision 52c0a085da489d21b0623776d2d528e975d47e45
 
 01   CLI AND API    |    separate replay fixture
      Create -> queue -> worker -> diagnosed -> evidence and audit
-     CLI 1630.8 ms    100 serial reads    p95 2.686 ms
+     CLI 1536.7 ms    100 serial reads    p95 2.717 ms
      Anonymous read 401    Auditor cancellation 403
 
 02   OBSERVATION    |    gateway -> checkout -> payment
@@ -16,10 +16,10 @@ Revision 6c24630423278d8e1211629c6ae3f18a7de75c7b
      Admission rejected a substituted revision on every trial.
 
  Run     Observe        Total    Verifier            Decision
-  1      7.874 s     17.207 s    receipt-v1          recovered
-  2      7.857 s     17.215 s    receipt-v1          recovered
-  3      7.907 s     17.214 s    receipt-v1          recovered
-  4      7.817 s     17.174 s    reject-control-v1   escalated
+  1      7.799 s     17.199 s    receipt-v1          recovered
+  2      7.846 s     17.246 s    receipt-v1          recovered
+  3      7.838 s     17.152 s    receipt-v1          recovered
+  4      7.862 s     17.199 s    reject-control-v1   escalated
 
 04   WHY TRIAL 4 STAYED OPEN
      Functional checks passed. The rejection control withheld closure.

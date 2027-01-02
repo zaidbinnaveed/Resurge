@@ -14,7 +14,7 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P07-A](phases/P07-A.md) | [Consolidated](../../research/consolidation.md) and merged through [PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7). [Scope frozen](../adr/0008-release-scope.md). |
 | P07 | [INELIGIBLE](../../research/p07-disposition.md). Owner accepted closure. No independent result. |
 | [P08](phases/P08-validation.md) | [Accepted](diagnostics/P08-acceptance.md) and merged through [PR 8](https://github.com/zaidbinnaveed/Resurge/pull/8). Eleven high package matches accepted solely for the mitigated, isolated educational demo. |
-| [P09](phases/P09-demonstration.md) | CLI and API walkthrough with hosted verification. No frontend. |
+| [P09](phases/P09-demonstration.md) | [Demonstration completed](diagnostics/P09-acceptance.md). Draft PR 9 awaits owner review. No frontend. |
 | P10 | NOT_STARTED |
 
 ## P07-A | Owner-approved consolidation | 2026-12-30

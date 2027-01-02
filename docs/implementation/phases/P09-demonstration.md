@@ -1,6 +1,6 @@
 # P09 | When should an incident stay open?
 
-Run `python -I scripts/demo.py` from the repository root with Python 3.12. The [archived console output](../diagnostics/P09-demo.txt) comes from the [validated pre-merge lab](https://github.com/zaidbinnaveed/Resurge/actions/runs/53339507298/job/165188497906). It runs offline with no installation, credentials or cluster. The revision identifies that specific measurement. For a fresh demonstration use the backend Actions summary for the current revision.
+Run `python -I scripts/demo.py` from the repository root with Python 3.12. The [archived console output](../diagnostics/P09-demo.txt) comes from the [P09 demonstration job](https://github.com/zaidbinnaveed/Resurge/actions/runs/53340534341/job/165191764324). It runs offline with no package installation, credentials or cluster. The revision identifies that specific measurement. For a fresh demonstration use the backend Actions summary for the current revision.
 
 ## Five-minute walkthrough
 
