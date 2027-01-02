@@ -26,7 +26,7 @@ Both elapsed intervals begin at injection and include probe scheduling. These ar
 
 ## Controls and approval boundary
 
-The [image inventory](https://github.com/zaidbinnaveed/Resurge/actions/runs/53340534341/artifacts/18482921808) and scan showed zero critical matches. The six high lab matches and five high database matches were identical by package, version and advisory to the accepted set. The [mitigations](P08-acceptance.md) and scope restrictions remain binding. No additional exposure or production use is accepted. The workflow publishes only the bounded walkthrough in its summary. Existing restricted logs and artifact retention rules still apply.
+The [image inventory](https://github.com/zaidbinnaveed/Resurge/actions/runs/53340534341) (artifact 18482921808, subject to sign-in and retention) and scan showed zero critical matches. The six high lab matches and five high database matches were identical by package, version and advisory to the accepted set. The [mitigations](P08-acceptance.md) and scope restrictions remain binding. No additional exposure or production use is accepted. The workflow publishes only the bounded walkthrough in its summary. Existing restricted logs and artifact retention rules still apply.
 
 The owner authorized [PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) and [PR 8](https://github.com/zaidbinnaveed/Resurge/pull/8). The merged checkpoints passed their respective [main research closure check](https://github.com/zaidbinnaveed/Resurge/actions/runs/53339430554) and [main engineering check](https://github.com/zaidbinnaveed/Resurge/actions/runs/53340345406). PR 8 also passed [fresh CI against main](https://github.com/zaidbinnaveed/Resurge/actions/runs/53339507298) before merging.
 

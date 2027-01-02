@@ -14,8 +14,8 @@ Unknowns include prescribed platforms, grading weights, mandatory tools, demonst
 | P03 infrastructure | Repeatable cluster, telemetry and actual denials |
 | P04 detection | Reset fixtures and held-out metrics |
 | P05 investigation | Development ablations and evidence validation |
-| P06 recovery | Staging, approvals and verified rollback |
-| P07 research | Frozen paired results and uncertainty |
+| P06 recovery | Staging, approvals, receipt verification and isolated compensation tests |
+| P07 research | Exposed paired results and [ineligible confirmation decision](../../research/p07-disposition.md) |
 | P08 release engineering | Supply chain, restore drill and owner approval |
 | P09 demonstration scope | CLI, API and existing research visuals under [ADR 0008](../adr/0008-release-scope.md). Reassess frontend only against an explicit rubric requirement and owner approval. |
-| P10 assessment | Clean reproduction, demo and report |
+| P10 assessment | [Release ledger, reproduction, recording and report](../delivery/release.md) |

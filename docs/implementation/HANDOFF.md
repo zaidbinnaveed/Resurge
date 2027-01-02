@@ -1,6 +1,6 @@
 # Handoff
 
-**P09 complete** — [Acceptance report](diagnostics/P09-acceptance.md) and [demonstration guide](phases/P09-demonstration.md). PRs 7 and 8 merged after approval. The owner accepted eleven high package matches only under the isolated educational lab restrictions. PR 9 remains in draft. Await owner review before merging it or starting P10. No production deployment.
+[P10 delivery](../delivery/release.md) follows owner acceptance and merge of P09. Use the versioned source, [operator guide](../delivery/operations.md) and [technical report](../delivery/report.md). Earlier review instructions below are historical. Preserve the eleven-match risk acceptance solely within the mitigated educational lab. No production deployment is authorized.
 
 Current direction follows [ADR 0008](../adr/0008-release-scope.md) and the [accepted scientific closure](../../research/p07-disposition.md). No research is reopened.
 
