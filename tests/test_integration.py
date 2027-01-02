@@ -11,7 +11,7 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from sqlalchemy.exc import ProgrammingError
+from sqlalchemy.exc import OperationalError, ProgrammingError
 
 from resurge import replay_jobs
 from resurge.api import create_app
@@ -90,6 +90,33 @@ def enqueue(client, path):
     )
     assert response.status_code == 202
     return response.json()["id"]
+
+
+def test_database_outage_and_recovery(lab, monkeypatch):
+    client, engine = lab
+    path = create(client)
+
+    def offline():
+        raise OperationalError("SELECT", {}, RuntimeError("private-db-detail"))
+
+    with monkeypatch.context() as patch:
+        patch.setattr(engine, "connect", offline)
+        assert client.get("/health/live").status_code == 200
+        for url in ("/health/ready", path):
+            result = client.get(url)
+            assert result.status_code == 503
+            assert result.json() == {
+                "type": "about:blank",
+                "title": "Request rejected",
+                "status": 503,
+            }
+            assert UUID(result.headers["X-Request-ID"])
+    # Break a real idle connection after returning it to this fixture's pool.
+    with engine.connect() as db:
+        driver = db.connection.driver_connection
+    driver.close()
+    assert client.get("/health/ready").status_code == 200
+    assert client.get(path).status_code == 200
 
 
 def test_access(lab):
