@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     environment:
       POSTGRES_PASSWORD: ${RESURGE_OWNER_PASSWORD:?set a random owner password}
       POSTGRES_DB: resurge
@@ -10,11 +10,11 @@ services:
     mem_limit: 320m
     command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=20"]
     volumes:
-      - database:/var/lib/postgresql/data
+      - database-alpine:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d resurge"]
       interval: 3s
       timeout: 3s
       retries: 15
 volumes:
-  database:
+  database-alpine:

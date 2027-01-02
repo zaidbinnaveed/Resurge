@@ -15,3 +15,9 @@ The suite checks schema upgrades and reversal, API contract, ingestion, role and
 - Against the same real loopback server require anonymous read denial, auditor cancellation denial and 100 successful serial auditor reads of the diagnosed incident with distinct request IDs. Record client wall time (median, nearest-rank p95 and maximum), server user plus system CPU delta and maximum sampled server RSS. Reuse one connection after readiness. These are single-run diagnostics without a throughput or production SLO claim.
 
 Record the exact CI revision, failures, measurements and remaining limits in the acceptance report. Owner review precedes P09.
+
+## Container inventory
+
+The hosted job scans the local runtime and database image IDs with checksum-verified Grype 0.124.0 after the lab. It fails on critical matches or scanner errors. High matches require explicit review. Counts are package matches and can repeat an advisory. The scanner does not cover the entire cluster.
+
+The Alpine PostgreSQL 17 fixture uses a separate database-alpine volume to avoid opening an existing Debian database with a different C library and locale implementation. Use a fresh disposable project. Existing database volumes are not migrated. For retained data use a reviewed logical dump and restore into an isolated instance and validate collation-sensitive behavior before adoption.
