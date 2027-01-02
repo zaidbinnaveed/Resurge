@@ -3,7 +3,8 @@
 set -euo pipefail
 work=$(mktemp -d)
 trap 'rm -f "$work/grype.tar.gz" "$work/grype" "$work/report.json"; rmdir "$work"' EXIT
-curl -q --proto '=https' --proto-redir '=https' -fsSL --retry 2 --max-time 120 +  https://github.com/anchore/grype/releases/download/v0.124.0/grype_0.124.0_linux_amd64.tar.gz +  -o "$work/grype.tar.gz"
+archive=https://github.com/anchore/grype/releases/download/v0.124.0/grype_0.124.0_linux_amd64.tar.gz
+curl -q --proto '=https' --proto-redir '=https' -fsSL --retry 2 --max-time 120 "$archive" -o "$work/grype.tar.gz"
 echo "eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe  $work/grype.tar.gz" | sha256sum -c -
 tar -xzf "$work/grype.tar.gz" -C "$work" grype
 export GRYPE_CHECK_FOR_APP_UPDATE=false

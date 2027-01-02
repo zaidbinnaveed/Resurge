@@ -1,0 +1,42 @@
+# P08 | Engineering acceptance evidence
+
+## Scope and provenance
+
+The [P07 closure](../../../research/p07-disposition.md) on [draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) passed [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307401875) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307401869) at 59c0458. Its 113 tests passed in 11.19 seconds. Independent generalization remains unknown.
+
+[Draft PR 8](https://github.com/zaidbinnaveed/Resurge/pull/8) is stacked on PR 7. The measurements below come from [8e57da8](https://github.com/zaidbinnaveed/Resurge/commit/8e57da8afe9790dcf260104c4c77d78c80dde582), [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307718787) and the [hosted backend job](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307718816/job/165087643722). See [reproduction and measurement definitions](../phases/P08-validation.md). Later runs are separate observations. Never pool runs as independent evidence.
+
+## Regression and resilience
+
+- The serial Windows subset passed 52 tests in 6.12 seconds with warnings treated as errors. Run the virtual environment's Python with `-m pytest -W error -q tests/test_broker.py tests/test_domain.py tests/test_replay.py tests/test_bedi.py tests/test_lab_contracts.py tests/test_denial.py tests/test_detection.py`.
+- Hosted Ubuntu passed 114 tests in 11.38 seconds with 100% branch-inclusive coverage for resurge.domain only. Locked synchronization, dependency consistency, formatting, lint, strict type checks, schema upgrade, downgrade and re-upgrade all passed.
+- The integration fixture exercised idempotent ingestion, conflicting keys, scope and role enforcement, cancellation, restart, expired leases, replay fencing and rollback. Closing an idle driver connection tested real PostgreSQL pool recovery. A separate injected connection exception produced sanitized 503 responses while liveness remained available. This did not simulate a prolonged database server outage.
+- The disposable PostgreSQL dump restored into a separate database. Sorted contents matched for incidents, requests, jobs, evidence and audit. No disaster recovery time guarantee follows from this same-host check.
+- The CLI smoke previously used assertions that optimized Python could remove and unbounded client subprocess waits. Explicit errors and 20-second client timeouts now enforce those checks. No change to runtime policy, database schema or research code was needed.
+
+## Measured behavior
+
+|Measurement|Observed result|
+|---|---|
+|CLI create, queue, two worker calls, state, evidence and audit|1,184.4 ms, one evidence entry and four audit events|
+|100 serial loopback reads|Median 1.620 ms, p95 1.739 ms, maximum 2.115 ms. All request IDs distinct|
+|Server during reads|0.110 CPU seconds, 84,832,256 bytes maximum sampled RSS|
+|Single kind node snapshot|11.00% CPU, 1.625 GiB used on a 15.33 GiB runner|
+|Injection through observation, trials 1–4|7,866 / 7,882 / 7,897 / 7,888 ms|
+|Injection through adjudication, trials 1–4|17,120 / 17,133 / 17,146 / 17,132 ms|
+
+These times include local scheduling and probe overhead. The resource snapshot is not a peak. The single-worker, single-node run preserves LOW_MEMORY concurrency limits but cannot establish performance on every small host or under concurrent production traffic.
+
+## Detection, diagnosis and recovery
+
+The existing seeded P04 regression reproduced the reference digest. The nearest-neighbor detector scored 297 true positives, 103 false negatives and one false positive on labeled windows (precision 99.66%, recall 74.25%, F1 85.10%). It detected 35 of 40 fault episodes, missing five pressure episodes. Fixed and SLO baselines detected 10 and 29 episodes respectively and had zero false positive windows. These are fixture results.
+
+In each of four disposable payment-selector disruptions three HTTP 503 samples produced two alerts deduplicated into one incident. Healthy and restored controls had no alerts. The observer checked metric and trace evidence. The engineering BEDI reader linked two gateway references and abstained in all four disruptions with missing_mechanism. No successful live root cause identification is claimed.
+
+The separately authorized broker tested a known selector correction through Argo CD. Independent receipt verification accepted three normal trials. The fourth deliberately rejected verification despite restored functionality and escalated. This tests refusal to close, not failure of the actual restoration. Broker tests also covered replay, race fencing, uncertain writes, crash boundaries and compensation. No model was permitted to authorize an action.
+
+## Security evidence
+
+The [first image inventory attempt](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307986690/job/165088476218) passed the lab and Python audit but failed in the new scanner step with exit 3. Stray plus signs in the curl arguments were removed. The local bootstrap initially rejected the untracked report, which was then included in the checkpoint. Image results pending verification.
+
+The real server rejected anonymous reads and auditor cancellation. The isolated reader received HTTP 403 for cross-namespace pod reads and ConfigMap creation. Staging checks denied direct writes and secret access. Admission rejected four substituted revisions. Emergency stop blocked redispatch after role revocation. The workflow used ephemeral test credentials and disabled checkout credential persistence. The index secret-pattern scan passed. It covers tracked content and selected patterns only. The locked Python audit reported no known vulnerabilities or adverse statuses across 45 packages.
