@@ -11,10 +11,10 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| [P07-A](phases/P07-A.md) | [Consolidated](../../research/consolidation.md) for owner review on draft PR 7. [Scope frozen](../adr/0008-release-scope.md). No further exploration. |
+| [P07-A](phases/P07-A.md) | [Consolidated](../../research/consolidation.md) and merged through [PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7). [Scope frozen](../adr/0008-release-scope.md). |
 | P07 | [INELIGIBLE](../../research/p07-disposition.md). Owner accepted closure. No independent result. |
-| [P08](phases/P08-validation.md) | [Validation completed](diagnostics/P08-acceptance.md) on draft PR 8. Residual security review and owner acceptance pending. |
-| P09 | Scope reduced to CLI, API and existing visuals. No frontend implementation. Rubric pending. |
+| [P08](phases/P08-validation.md) | [Accepted](diagnostics/P08-acceptance.md) and merged through [PR 8](https://github.com/zaidbinnaveed/Resurge/pull/8). Eleven high package matches accepted solely for the mitigated, isolated educational demo. |
+| [P09](phases/P09-demonstration.md) | [Demonstration completed](diagnostics/P09-acceptance.md). Draft PR 9 awaits owner review. No frontend. |
 | P10 | NOT_STARTED |
 
 ## P07-A | Owner-approved consolidation | 2026-12-30

@@ -1,6 +1,6 @@
 # Handoff
 
-**2027-01-02** — [P08 acceptance evidence](diagnostics/P08-acceptance.md) and [runbook](phases/P08-validation.md). Stop before P09. Review the three residual high advisories and demonstration scope with the owner. Keep draft PR 8 stacked on draft PR 7 until the latter lands. Retarget and recheck before any owner-directed merge.
+**P09 complete** — [Acceptance report](diagnostics/P09-acceptance.md) and [demonstration guide](phases/P09-demonstration.md). PRs 7 and 8 merged after approval. The owner accepted eleven high package matches only under the isolated educational lab restrictions. PR 9 remains in draft. Await owner review before merging it or starting P10. No production deployment.
 
 Current direction follows [ADR 0008](../adr/0008-release-scope.md) and the [accepted scientific closure](../../research/p07-disposition.md). No research is reopened.
 
