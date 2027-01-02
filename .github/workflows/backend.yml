@@ -23,3 +23,10 @@ jobs:
       - run: uv audit --locked
       - name: Inventory vulnerabilities in the two application stack images
         run: bash scripts/scan-images.sh
+      - name: Preserve SBOMs and image provenance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: p08-image-inventory
+          path: artifacts/p08/
+          if-no-files-found: error
+          retention-days: 30

@@ -16,6 +16,8 @@ The [P07 closure](../../../research/p07-disposition.md) on [draft PR 7](https://
 
 ## Measured behavior
 
+The Windows CPU check used the two exposed smoke IDs only. The first database initialization rejected stdin as a password file before any inference. The retry used a temporary password file removed after initialization, a fresh loopback PostgreSQL 16.2 instance and the restricted app role. The [development verifier](../../../scripts/verify_replay.py) passed eight isolated scorer controls and reproduced identical fingerprints in two runs. Both scored JRA 0/2 and ECR 1/2. Individual wall times ranged from 5.44 to 7.83 seconds with peak sampled model working set 959,021,056 bytes and minimum available memory 1,340,080,128 bytes. The server stopped. Private trace SHA-256 values were a9fff9504cb39a99f705df081404d1c1a69516d6615d581d715a7004a61176b7 and 1361067da41ce8d23d744a89d58e82ba07023defdb5eb48644d0481bb7de2f5a. This integrated replay differs from CLOUD-01. No scoring or policy source was changed.
+
 |Measurement|Observed result|
 |---|---|
 |CLI create, queue, two worker calls, state, evidence and audit|1,184.4 ms, one evidence entry and four audit events|
@@ -37,6 +39,10 @@ The separately authorized broker tested a known selector correction through Argo
 
 ## Security evidence
 
-The [first image inventory attempt](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307986690/job/165088476218) passed the lab and Python audit but failed in the new scanner step with exit 3. Stray plus signs in the curl arguments were removed. The local bootstrap initially rejected the untracked report, which was then included in the checkpoint. Image results pending verification.
+The [initial Alpine run](https://github.com/zaidbinnaveed/Resurge/actions/runs/53309766010/job/165094044360) passed 114 tests and the recovery lab but failed the new gate with one fixable critical match per image. High counts were 18 for the app and 14 for the database. Apply distribution updates in both runtime builds and uninstall the unnecessary runtime pip package. The build uses pinned base digests with live signed Alpine package updates. Rebuilds can differ as repositories change. Compare resulting image IDs and inventories before adoption.
+
+The [first image inventory attempt](https://github.com/zaidbinnaveed/Resurge/actions/runs/53307986690/job/165088476218) passed the lab and Python audit but failed in the new scanner step with exit 3. Stray plus signs in the curl arguments were removed. The local bootstrap initially rejected the untracked report, which was then included in the checkpoint.
+
+The [corrected inventory at a0e1a61](https://github.com/zaidbinnaveed/Resurge/actions/runs/53308892852/job/165091337080) completed. Grype reported 2 critical and 68 high package matches in the Debian lab image and 9 critical and 117 high matches in the PostgreSQL image. Its database listed no fixed versions for those critical or high matches. These counts include repeat matches across packages. The inventory step originally reported findings without blocking CI. The new check rejects critical matches and prints high matches for review. The Alpine switch preserves major runtime versions and keeps the old volume separate.
 
 The real server rejected anonymous reads and auditor cancellation. The isolated reader received HTTP 403 for cross-namespace pod reads and ConfigMap creation. Staging checks denied direct writes and secret access. Admission rejected four substituted revisions. Emergency stop blocked redispatch after role revocation. The workflow used ephemeral test credentials and disabled checkout credential persistence. The index secret-pattern scan passed. It covers tracked content and selected patterns only. The locked Python audit reported no known vulnerabilities or adverse statuses across 45 packages.
