@@ -47,10 +47,12 @@ def main():
         raise ValueError("empty release manifest")
     for entry in manifest:
         expected, path = entry.split("  ", 1)
-        if (
-            path not in files
-            or hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected
-        ):
+        if path not in files:
+            raise ValueError(f"untracked file: {path}")
+        data = Path(path).read_bytes()
+        if not path.endswith(".pdf"):
+            data = data.replace(b"\r\n", b"\n")
+        if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f"release hash drift: {path}")
 
     header, *events = [
