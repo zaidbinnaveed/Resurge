@@ -11,10 +11,37 @@ P00 accepted on main at [b9009c0c81ea12e79b04c488539dac5d9457881d](https://githu
 | [P04](phases/P04-detection.md) | ACCEPTED |
 | [P05](phases/P05-bedi.md) | ACCEPTED |
 | [P06](phases/P06-broker.md) | ACCEPTED |
-| P07 | NOT_STARTED |
-| P08 | NOT_STARTED |
-| P09 | NOT_STARTED |
+| [P07-A](phases/P07-A.md) | [Consolidated](../../research/consolidation.md) for owner review on draft PR 7. [Scope frozen](../adr/0008-release-scope.md). No further exploration. |
+| P07 | [INELIGIBLE](../../research/p07-disposition.md). Owner accepted closure. No independent result. |
+| P08 | Engineering validation authorized. |
+| P09 | Scope reduced to CLI, API and existing visuals. No frontend implementation. Rubric pending. |
 | P10 | NOT_STARTED |
+
+## P07-A | Owner-approved consolidation | 2026-12-30
+
+[Input checkpoint ffe6620](https://github.com/zaidbinnaveed/Resurge/commit/ffe662085b97af4f447ad78fc227c72ce78b3d87) passed [bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/52726150688) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/52726150401). The [register](../../research/README.md) preserves the pre-freeze record. EVID-02 implementation and acquisition cancelled. No experiments repeated or runtime changes. See [consolidation checks](diagnostics/P07-A-consolidation.md). Earlier status entries below are historical.
+
+## P07-A | EVID-01 | 2026-12-30
+
+Protocol 9b2fe7a and sealed captures aacd660. [Results](../../research/evid-01/results.md) and [cumulative diagnostics](../../research/evid-01/diagnostics.md). No superiority. BEDI missed six masked timing cases relative to adaptive direct. Validation retired. Stop for review on draft PR 7. [EVID-02 feasibility review](../../research/evid-02/feasibility.md) completed under limited authorization. [Candidate protocol](../../research/evid-02/protocol-candidate.md) awaits owner review. Acquisition and scoring blocked. P07-A remains paused. The prior pauses below are historical. P07 confirmation remains sealed.
+
+## P07-A pause following REP-04
+
+Experimental checkpoint `bf6fb4667cce79010fafd4669663f4d8ae65ce62` is published on [draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7). [Bootstrap](https://github.com/zaidbinnaveed/Resurge/actions/runs/52155259789) and [backend](https://github.com/zaidbinnaveed/Resurge/actions/runs/52155259877) passed. The [register](../../research/README.md) preserves all four iterations and adverse findings. Next work requires explicit owner authorization. P07 remains unfrozen.
+
+## P07-A resumed | replica and event transfer controls
+
+Owner resumed after the pause at 0ff12478399ad7474d2790de2d61c5fdc7cc0858. Retain that baseline and all 24 development cases as exposed. [Experiment register](../../research/README.md) records four fresh disposable Kubernetes studies, including failures. [REP-04](../../research/replica-04/results.md) closed this series at four correct, two abstentions and zero wrong among six deployments, versus two correct and four wrong for the original warning rule. Gates and scores from the different datasets are separate. The final experiment reproduced familiar mechanisms. Broader generalization, robust independent calibration and superiority remain unproven.
+
+Next use fresh incident groups with independently verified service identities, matched strong competing rules and diverse failure causes. Exclude all exposed groups, check replica ownership and suffix ambiguity, and test temporal conflicts, slow startup and TLS peer failures. No more fitting on REP-01 through REP-04. Independent benchmark eligibility and stronger local model hardware remain open. Keep PR 7 draft, P07 unfrozen and reserved labels isolated. No frontend or recovery permission changes.
+
+## P07-A development replay | 2026-12-27 Karachi
+
+[Draft PR 7](https://github.com/zaidbinnaveed/Resurge/pull/7) remains open. Combined ranking achieved 22/24 joint hits with seven submissions below the internal evidence threshold. Requiring support gave 17/24 joint hits with zero wrong answers and seven abstentions. Strongest ablation 21/24. See [methods, adverse results and limitations](diagnostics/P07-A-cloud.md). No held-out scoring, action path, merge or phase acceptance.
+
+## P07-A development audit | 2026-12-27 Karachi
+
+Owner directive opens Research Rehabilitation and Algorithm Optimization. See [failure analysis and roadmap](phases/P07-A.md) and [literature](../benchmark-protocol.md). No freeze. First unconfigured pytest attempt failed with fixture errors and Windows temporary directory access denied. Rerun on the disposable PostgreSQL 16.2 fixture passed 95 tests in 37.48 s with domain coverage 100%, lint, format and strict typing green. Database stopped. Hosted integration pending. No runtime or authorization changes.
 
 ## P06 engineering acceptance | 2026-12-27 Karachi
 

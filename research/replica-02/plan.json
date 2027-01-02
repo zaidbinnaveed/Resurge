@@ -1,0 +1,8 @@
+{
+  "id":"REP-02",
+  "reference":"4bd0aa0f1e4791b7bc3baac679f0f6e43ee09436",
+  "hypothesis":"Testing ready < total after replica prioritization improves supported joint recall for partially ready pods, compared with either change alone.",
+  "calibration":"REP-01 frozen supported 2/3, otherwise 1/3. Descriptive transfer only.",
+  "validation":[["alder",1,"port"],["cedar",2,"protocol"],["maple",1,"path"],["beech",2,"port"],["pine",1,"protocol"],["oak",2,"path"]],
+  "protocol":"Fresh two-container deployments. Healthy, natural, partial first, partial last and warning-masked observations. Every target shares the table with another healthy service. All six incidents count. Wrong path has no vocabulary entry. Compare hybrid, ordering only, readiness only, both, and direct config rule. Retain the simplest equally effective method. No tuning after capture."
+}

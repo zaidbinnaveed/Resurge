@@ -1,6 +1,6 @@
 # RESURGE
 
-A research project on evidence-driven Kubernetes diagnosis and independently verified recovery in a disposable lab. P00 contains engineering decisions and repository checks only.
+A research project on evidence-driven Kubernetes diagnosis and independently verified recovery in a disposable lab. P00 through P06 are accepted engineering milestones. [P07-A consolidation](research/consolidation.md) records the research findings and limitations. The selected Cloud-OpsBench candidate achieved 22/24 on exposed development cases. [P07 closed as ineligible](research/p07-disposition.md) because the independent group ceiling fails the power requirement. Generalization remains unverified. See the [owner-approved release scope](docs/adr/0008-release-scope.md).
 
 Read the [blueprint](RESURGE_Master_Engineering_Blueprint_2026-2027.md), [ledger](docs/implementation/PHASE_STATUS.md), [decisions](docs/adr/0001-foundation.md) and [evaluation draft](docs/benchmark-protocol.md).
 

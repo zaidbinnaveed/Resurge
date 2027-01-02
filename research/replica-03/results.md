@@ -1,0 +1,9 @@
+# REP-03 | Startup and cost controls
+
+[Commit ef913eda21b2d05db76ccbdd07b0ccee00364167](https://github.com/zaidbinnaveed/Resurge/commit/ef913eda21b2d05db76ccbdd07b0ccee00364167) · [job](https://github.com/zaidbinnaveed/Resurge/actions/runs/52152324848/job/161265885128) · [sanitized evidence and digests](evidence.txt)
+
+Repeat the three sidecar mechanisms on six fresh rollouts with a TCP startup check, new names and port 9090. First readiness warning and eight seconds later gave the same counts. Each method proposed six diagnoses and got two right. The direct rule used 12 reads. Full REP-02 and the rule plus configuration gate both accepted two, both correct. The latter saved 40/58 reads but took 49.61 ms vs 1.25 ms across six late traces because it parses YAML. No efficiency dominance. Conditional Brier .111 for both gated methods using fixed REP-01 probabilities on all proposals. All six healthy controls elicited no answers. Masking events eliminated direct and bounded answers while the full method still guessed two correctly with no supported submissions.
+
+Six warning histories contained connection refusals, including two with 404. None contained the expected server-gave-HTTP phrase. The direct rule checks for any readiness failure and any refusal in the history, without requiring a shared event. This conflation is a testable explanation, not established causality. Do not tune on the original cases. REP-04 tests warning scope and TLS classification separately.
+
+Use the REP-01 reproduction procedure at this SHA with RUN_REP03=1. The bounded gate requires a unique matching probe configuration. A suspected port must differ from declared ports, or a suspected protocol mismatch must use HTTPS on a declared port. No ECR labels. Same families as REP-02. Windows 109 tests in 35.99 s, Linux 109 in 14.36 s. Namespace cleanup, authorization denials and dependency audit passed.

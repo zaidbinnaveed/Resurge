@@ -1,0 +1,29 @@
+# Replaying EVID-01
+
+Use the canonical research branch at the results commit, Windows x86-64 Python 3.12.16, the existing project virtual environment and the isolated [LEARN-02 wheel setup](../learn-02/results.md) with [exact hashes](../learn-02/wheels.txt). Do not run Python with assertions disabled. No live credentials, cloud replay or reserved fixtures required. Use a clean checkout with an empty artifacts output directory. The scorer writes generic filenames there.
+
+    New-Item -ItemType Directory -Force artifacts
+    $env:PYTHONPATH="$PWD/artifacts/l02"
+    .venv/Scripts/python -m pytest -W error -q scripts/evid01_checks.py
+    .venv/Scripts/python scripts/evid01.py
+    .venv/Scripts/python scripts/evid01_audit.py
+    foreach ($name in "metrics.json","ablations.csv","traces.json.gz") {
+        (Get-FileHash "artifacts/$name").Hash -eq (Get-FileHash "research/evid-01/$name").Hash
+    }
+
+The audit reconstructs published joint matrices and counts directly from decisions, verifies group limits, hashes and paired outcomes without importing policies. Compare JSON and CSV normalized to LF if checkout tools change line endings. Timings vary. Compressed trace SHA-256 on both recorded passes was 7e338a27202cebb7cd855b8b535fcc6ed2a7726a6d10752e64bbdbd89340a62. Compare decompressed JSON across gzip implementations.
+
+## Provenance and acquisition
+
+The one-shot workflow, experiment implementation and manifest are pinned at [9b2fe7a](https://github.com/zaidbinnaveed/Resurge/tree/9b2fe7a9861f81b07904ae2f42eb43613277495e). Check [run 52721240874](https://github.com/zaidbinnaveed/Resurge/actions/runs/52721240874). Jobs 0 through 5 had IDs 163167298511, 163167298705, 163167298534, 163167298513, 163167298586 and 163167298078. An Ubuntu runner invoked /usr/bin/python3 scripts/evid01_lab.py with its job index. Each collection used Python 3.12.3, SQLite 3.45.1 and Node v22.23.5. Job order does not define independence. Re-execution generates different timings and cannot recreate fresh validation.
+
+Archive inputs were only ENV01, OBS01 and END01 records extracted from job output without timestamp prefixes. No complete runner logs were copied into the repository. In an isolated scratch checkout, scripts/evid01.py archive consumes artifacts/evid0.txt through evid5.txt, verifies base64/zlib payload SHA-256, seed identity, shape and job completeness, and writes canonical files under research/evid-01. Do not overwrite the published checkpoint. Replaying archived observations is sufficient. The workflow was removed at [aacd660](https://github.com/zaidbinnaveed/Resurge/commit/aacd6602f568403fdce815a3cc67a5a6e1a0f71f).
+
+## File guide
+
+* [Manifest](manifest.json) comes from plan(job) with seeds 8100 through 8105. Job, nonce, target, test case, truth and intervention details are evaluator-only. Join nonce with id in [observations](observations.json). Each digest records the original unsorted transport payload. [Integrity](integrity.json) hashes the normalized files. [Hosts](hosts.json) lists job, kernel, architecture and tool versions, then elapsed ms, collector CPU seconds and maximum parent and child RSS in KiB.
+* Each observation has two sequential replicas. The pair field holds pre-intervention time, two 15-slot vectors and listener state. Vector order is elapsed seconds, median and maximum client ms, failures, unavailable CPU, completed payload bytes, two unavailable storage timers, rejections, median and max peer ms, generic failures, explicit refusals, deadlines and requests. For twelve observations nearest-rank p95 equals the maximum. An exited process produces a failed request without an actual peer attempt. Client errors count unavailable replies, while bad arithmetic is detected by synthetic readback.
+* Values and times map to [typed channels](../../scripts/evid01_policy.py). Null is unavailable. Scope is the current job and case in a fresh reader, namespace lab, entity 0 or 1. Times are monotonic ms plus a constant offset to permit deliberate staleness. Group bytes are serialized tuples of entity, measurement, value and time. Provenance is SHA-256 of that group. Evidence IDs hash the complete typed record. This identifies content, not a trusted signature. Follow-up arrays hold time, latency and correctness. They are excluded from policy views.
+* [Trace](traces.json.gz) is gzip JSON keyed by arm in manifest order. Strength, entity, mechanism and eligibility form ranking rows. Relations list positive then negative channels. Timelines hold time, entity, channel and threshold breach. The temporal edge check requires listener sampling no later than client aggregate. Events from baseline, kernel, load and witness windows are distinguishable. Measurement order cannot recover the actual onset time. A route is known because the harness supplies the exact bound peer. No service-name inference. Source identity and availability are contract checks, not protection against a malicious collector.
+* [Metrics](metrics.json) has full state and joint matrices with labels, true rows, predicted columns, counts by app, case, job and truth, paired raw count differences, risk and recovery indicators. [Ablations](ablations.csv) stores integer numerators. Divide component, mechanism and false healthy by faulty, false alarms and positive health by healthy, incorrect by submitted, and resolved by conflict. Common counts use the compatible subset. Raw and joint include healthy hits. Supported counts refer only to fault answers. Historical replay reads pinned target96 coefficients, not validation observations from LEARN-06.
+* [Acquisition](../../scripts/evid01_lab.py), [worker](../../scripts/evid01_worker.cjs), [scorer](../../scripts/evid01.py), [contract checks](../../scripts/evid01_checks.py) and [accounting checks](../../scripts/evid01_audit.py) use no new installed dependencies.

@@ -1,0 +1,20 @@
+109 passed in 14.36s
+namespace "resurge-rollouts" deleted
+REP-03 digests 237f5b3a71334c4f2fc8bd3742c9ffd5b445be6325074e4752c2dbbcac57815e 76ba1435b38180d6a52ac23ba1bce8fecf5fbf73d93f8781c7b0f2de9b4cd962
+REP-03 warning counts 1 {'connection refused': 6, 'server gave http': 0, '404': 2}
+REP-03 warning counts 2 {'connection refused': 6, 'server gave http': 0, '404': 2}
+REP-03 result both healthy {"n": 6, "ns": 719623, "reads": 42}
+REP-03 result both early {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 2440819, "reads": 58, "squared_error": 0.6666666666666667}
+REP-03 result both late {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 1246131, "reads": 58, "squared_error": 0.6666666666666667}
+REP-03 result both masked {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 695187, "reads": 60, "squared_error": 1.3333333333333335}
+REP-03 result rule healthy {"n": 6, "ns": 40397, "reads": 6}
+REP-03 result rule early {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 88476, "reads": 12}
+REP-03 result rule late {"accepted": 0, "accepted_hits": 0, "answers": 6, "joint": 2, "n": 6, "ns": 67166, "reads": 12}
+REP-03 result rule masked {"n": 6, "ns": 56595, "reads": 12}
+REP-03 result bounded healthy {"n": 6, "ns": 33674, "reads": 6}
+REP-03 result bounded early {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 62163274, "reads": 18, "squared_error": 0.6666666666666667}
+REP-03 result bounded late {"accepted": 2, "accepted_hits": 2, "answers": 6, "joint": 2, "n": 6, "ns": 49612752, "reads": 18, "squared_error": 0.6666666666666667}
+REP-03 result bounded masked {"n": 6, "ns": 74170, "reads": 12}
+Forbidden as expected: GET /api/v1/namespaces/resurge-monitor/pods?limit=1 HTTP 403
+Forbidden as expected: POST /api/v1/namespaces/resurge-lab/configmaps HTTP 403
+Found no known vulnerabilities and no adverse project statuses in 45 packages

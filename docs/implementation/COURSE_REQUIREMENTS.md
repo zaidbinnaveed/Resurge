@@ -17,5 +17,5 @@ Unknowns include prescribed platforms, grading weights, mandatory tools, demonst
 | P06 recovery | Staging, approvals and verified rollback |
 | P07 research | Frozen paired results and uncertainty |
 | P08 release engineering | Supply chain, restore drill and owner approval |
-| P09 dashboard | Only after section 15 approval |
+| P09 demonstration scope | CLI, API and existing research visuals under [ADR 0008](../adr/0008-release-scope.md). Reassess frontend only against an explicit rubric requirement and owner approval. |
 | P10 assessment | Clean reproduction, demo and report |

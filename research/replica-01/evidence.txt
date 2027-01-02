@@ -1,0 +1,30 @@
+107 passed in 12.14s
+namespace "resurge-rollouts" deleted
+REP-01 digests f4907a37284d2fe220d7aa206c6b30b4e0387cd5324749ee0b6445fb9e97fb03 025042da2668eb3f248ff493fb8d575be6e0ba639583c39e4c9cecbe9cd60bcd
+REP-01 calibration fixed {(False, 'total'): 2, (False, 'hits'): 1} {False: 0.5, True: 0.5}
+REP-01 result fixed healthy {"n": 4, "ns": 116275, "reads": 28}
+REP-01 result fixed natural {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 0, "n": 4, "ns": 379993, "reads": 33, "squared_error": 1.0}
+REP-01 result fixed first {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 183124, "reads": 32, "squared_error": 1.0}
+REP-01 result fixed last {"accepted": 2, "accepted_hits": 2, "answers": 3, "joint": 2, "n": 4, "ns": 291290, "reads": 37, "squared_error": 0.75}
+REP-01 result fixed masked {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 270558, "reads": 34, "squared_error": 1.0}
+REP-01 calibration weighted {(False, 'total'): 2, (False, 'hits'): 1} {False: 0.5, True: 0.5}
+REP-01 result weighted healthy {"n": 4, "ns": 99791, "reads": 28}
+REP-01 result weighted natural {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 0, "n": 4, "ns": 220673, "reads": 36, "squared_error": 1.0}
+REP-01 result weighted first {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 176525, "reads": 36, "squared_error": 1.0}
+REP-01 result weighted last {"accepted": 2, "accepted_hits": 2, "answers": 3, "joint": 2, "n": 4, "ns": 316796, "reads": 37, "squared_error": 0.75}
+REP-01 result weighted masked {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 229478, "reads": 38, "squared_error": 1.0}
+REP-01 calibration hybrid {(False, 'total'): 2, (False, 'hits'): 1} {False: 0.5, True: 0.5}
+REP-01 result hybrid healthy {"n": 4, "ns": 98689, "reads": 28}
+REP-01 result hybrid natural {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 0, "n": 4, "ns": 206551, "reads": 33, "squared_error": 1.0}
+REP-01 result hybrid first {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 185199, "reads": 32, "squared_error": 1.0}
+REP-01 result hybrid last {"accepted": 2, "accepted_hits": 2, "answers": 3, "joint": 2, "n": 4, "ns": 263287, "reads": 37, "squared_error": 0.75}
+REP-01 result hybrid masked {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 175965, "reads": 34, "squared_error": 1.0}
+REP-01 calibration replica {(True, 'total'): 1, (True, 'hits'): 1, (False, 'total'): 1, (False, 'hits'): 0} {False: 0.3333333333333333, True: 0.6666666666666666}
+REP-01 result replica healthy {"n": 4, "ns": 227663, "reads": 28}
+REP-01 result replica natural {"accepted": 2, "accepted_hits": 2, "answers": 3, "joint": 2, "n": 4, "ns": 345502, "reads": 37, "squared_error": 0.33333333333333337}
+REP-01 result replica first {"accepted": 2, "accepted_hits": 2, "answers": 3, "joint": 2, "n": 4, "ns": 314975, "reads": 37, "squared_error": 0.33333333333333337}
+REP-01 result replica last {"accepted": 2, "accepted_hits": 2, "answers": 3, "joint": 2, "n": 4, "ns": 355989, "reads": 37, "squared_error": 0.33333333333333337}
+REP-01 result replica masked {"accepted": 0, "accepted_hits": 0, "answers": 4, "joint": 1, "n": 4, "ns": 245981, "reads": 40, "squared_error": 0.7777777777777779}
+Forbidden as expected: GET /api/v1/namespaces/resurge-monitor/pods?limit=1 HTTP 403
+Forbidden as expected: POST /api/v1/namespaces/resurge-lab/configmaps HTTP 403
+Found no known vulnerabilities and no adverse project statuses in 45 packages

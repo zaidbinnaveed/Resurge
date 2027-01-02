@@ -1,0 +1,7 @@
+{
+  "id":"REP-03",
+  "reference":"5e37e28d962fe70c71496bfe647a32085e10d60f",
+  "hypothesis":"A bounded warning and configuration check after startup matches supported accuracy at fewer reads. Compare against the direct rule and REP-02 combined without changing them.",
+  "validation":[["ash",2,"protocol"],["juniper",1,"port"],["larch",2,"path"],["hazel",1,"protocol"],["spruce",2,"port"],["willow",1,"path"]],
+  "protocol":"Use fresh names, port 9090, TCP startup check, first readiness warning, second observation eight seconds later. Report paired healthy, early, late and masked warnings. Six deployments. Same three families as REP-02, so this is a replication and instrumentation check only. No fitting or confirmatory inference."
+}

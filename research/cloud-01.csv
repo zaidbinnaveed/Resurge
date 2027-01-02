@@ -1,0 +1,21 @@
+id,commit,arm,hypothesis,joint_of_24,answered,wrong,closure,limitation,conclusion
+CLOUD-01-01,0ff12478399ad7474d2790de2d61c5fdc7cc0858,legacy,status identifies mechanism,0,10,10,0,same 24 development cases,reject
+CLOUD-01-02,0ff12478399ad7474d2790de2d61c5fdc7cc0858,format,kind prefix rescues joint diagnosis,0,10,10,0,same 24 development cases,component only
+CLOUD-01-03,0ff12478399ad7474d2790de2d61c5fdc7cc0858,typed,typed signals widen recall,7,23,16,1,same 24 development cases,retain as screen
+CLOUD-01-04,0ff12478399ad7474d2790de2d61c5fdc7cc0858,fixed,adaptive reads beat screen,18,24,6,15,same 24 development cases,retain baseline
+CLOUD-01-05,0ff12478399ad7474d2790de2d61c5fdc7cc0858,forward,caller edges improve localization,19,24,5,15,same 24 development cases,one extra hit over fixed
+CLOUD-01-06,0ff12478399ad7474d2790de2d61c5fdc7cc0858,reverse,edge reversal preserves improvement,18,24,6,15,same 24 development cases,reject
+CLOUD-01-07,0ff12478399ad7474d2790de2d61c5fdc7cc0858,both,degree hedges direction errors,18,24,6,15,same 24 development cases,no gain over fixed
+CLOUD-01-08,0ff12478399ad7474d2790de2d61c5fdc7cc0858,weighted,reciprocity weighting improves on forward,19,24,5,15,same 24 development cases,tie
+CLOUD-01-09,0ff12478399ad7474d2790de2d61c5fdc7cc0858,gate-fixed,support reduces fixed errors,15,15,0,14,same 24 development cases,coverage loss
+CLOUD-01-10,0ff12478399ad7474d2790de2d61c5fdc7cc0858,routing,route validation beats fixed,19,24,5,16,same 24 development cases,one extra hit
+CLOUD-01-11,0ff12478399ad7474d2790de2d61c5fdc7cc0858,relative,relative latency beats fixed,21,24,3,17,same 24 development cases,strongest ablation
+CLOUD-01-12,0ff12478399ad7474d2790de2d61c5fdc7cc0858,hybrid,routing and latency combine,22,24,2,18,same 24 development cases,retain provisional ranking
+CLOUD-01-13,0ff12478399ad7474d2790de2d61c5fdc7cc0858,gate-hybrid,complementary support controls errors,17,17,0,15,same 24 development cases,retain selective arm
+CLOUD-01-14,0ff12478399ad7474d2790de2d61c5fdc7cc0858,no-alerts,robust to missing alerts,16,16,0,14,same 24 development cases,coverage loss
+CLOUD-01-15,0ff12478399ad7474d2790de2d61c5fdc7cc0858,no-config,robust to missing YAML,20,23,3,18,same 24 development cases,two hits lost
+CLOUD-01-16,0ff12478399ad7474d2790de2d61c5fdc7cc0858,no-detail,robust to missing detail,15,24,9,17,same 24 development cases,seven hits lost
+CLOUD-01-17,0ff12478399ad7474d2790de2d61c5fdc7cc0858,no-logs,robust to missing logs,19,24,5,18,same 24 development cases,three hits lost
+CLOUD-01-18,0ff12478399ad7474d2790de2d61c5fdc7cc0858,assist,bounded model improves fixed,18,24,6,15,same 24 development cases,no gain
+CLOUD-01-19,0ff12478399ad7474d2790de2d61c5fdc7cc0858,react,upstream agent rivals fixed,0,22,22,0,same 24 development cases,failed under local limits
+CLOUD-01-20,0ff12478399ad7474d2790de2d61c5fdc7cc0858,hybrid-assist,bounded model improves combined,22,24,2,18,same 24 development cases,no gain

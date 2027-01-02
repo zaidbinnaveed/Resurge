@@ -1,0 +1,8 @@
+{
+  "id":"REP-01",
+  "reference":"0ff12478399ad7474d2790de2d61c5fdc7cc0858",
+  "hypothesis":"Selecting an abnormal replica consistently reduces ordering sensitivity without extra tool calls.",
+  "calibration":[["iris",1,"binding"],["reed",1,"image"]],
+  "validation":[["elm",2,"cpu"],["birch",3,"memory"],["sage",2,"placement"],["moss",3,"config"]],
+  "protocol":"One blocked surge pod per rollout. Capture steady state first. Paired permutations and masking are repeated measures. Fit Laplace reliability per support bucket on one natural-order proposal per calibration rollout. No threshold selection. Report all validation outcomes including unknowns. Compare fixed, weighted, hybrid and replica-aware hybrid, with and without gate. No benchmark labels. No tuning on validation."
+}

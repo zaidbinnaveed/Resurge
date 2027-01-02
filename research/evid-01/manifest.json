@@ -1,0 +1,1322 @@
+[
+  {
+    "app": "http",
+    "case": "unbound",
+    "job": 0,
+    "mask": "",
+    "nonce": 351181,
+    "pace": 0,
+    "target": 0,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "weak",
+    "job": 0,
+    "mask": "",
+    "nonce": 895884,
+    "pace": 0,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "quiet",
+    "job": 0,
+    "mask": "",
+    "nonce": 90063,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "slow",
+    "job": 0,
+    "mask": "",
+    "nonce": 561591,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "stale-warning",
+    "job": 0,
+    "mask": "",
+    "nonce": 385992,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "unrelated",
+    "job": 0,
+    "mask": "",
+    "nonce": 344849,
+    "pace": 0,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "concurrent",
+    "job": 0,
+    "mask": "",
+    "nonce": 774673,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "ceiling",
+    "job": 0,
+    "mask": "",
+    "nonce": 341044,
+    "pace": 0,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "exit-gap",
+    "job": 0,
+    "mask": "",
+    "nonce": 450305,
+    "pace": 0,
+    "target": 1,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "expired",
+    "job": 0,
+    "mask": "",
+    "nonce": 813175,
+    "pace": 0,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "network-gap",
+    "job": 0,
+    "mask": "tcp",
+    "nonce": 881814,
+    "pace": 0,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "false-warning",
+    "job": 0,
+    "mask": "",
+    "nonce": 358798,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "normal",
+    "job": 0,
+    "mask": "",
+    "nonce": 322445,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "bad-result",
+    "job": 0,
+    "mask": "",
+    "nonce": 615816,
+    "pace": 0,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "http",
+    "case": "file-gap",
+    "job": 0,
+    "mask": "file",
+    "nonce": 727117,
+    "pace": 0,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "late-gap",
+    "job": 0,
+    "mask": "tcp",
+    "nonce": 20532,
+    "pace": 0,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "blind",
+    "job": 0,
+    "mask": "",
+    "nonce": 778874,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "worker-exit",
+    "job": 0,
+    "mask": "",
+    "nonce": 134201,
+    "pace": 0,
+    "target": 0,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "mixed",
+    "job": 0,
+    "mask": "",
+    "nonce": 150962,
+    "pace": 0,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "cached-ok",
+    "job": 0,
+    "mask": "",
+    "nonce": 516891,
+    "pace": 0,
+    "target": 0,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "bad-blind",
+    "job": 0,
+    "mask": "",
+    "nonce": 395674,
+    "pace": 0,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "http",
+    "case": "long-peer",
+    "job": 0,
+    "mask": "",
+    "nonce": 948246,
+    "pace": 0,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "exit-gap",
+    "job": 1,
+    "mask": "",
+    "nonce": 83482,
+    "pace": 0,
+    "target": 1,
+    "truth": "exit"
+  },
+  {
+    "app": "queue",
+    "case": "unbound",
+    "job": 1,
+    "mask": "",
+    "nonce": 383942,
+    "pace": 0,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "concurrent",
+    "job": 1,
+    "mask": "",
+    "nonce": 603842,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "expired",
+    "job": 1,
+    "mask": "",
+    "nonce": 988204,
+    "pace": 0,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "cached-ok",
+    "job": 1,
+    "mask": "",
+    "nonce": 83053,
+    "pace": 0,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "ceiling",
+    "job": 1,
+    "mask": "",
+    "nonce": 480287,
+    "pace": 0,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "unrelated",
+    "job": 1,
+    "mask": "",
+    "nonce": 659223,
+    "pace": 0,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "bad-blind",
+    "job": 1,
+    "mask": "",
+    "nonce": 858534,
+    "pace": 0,
+    "target": 1,
+    "truth": "other"
+  },
+  {
+    "app": "queue",
+    "case": "file-gap",
+    "job": 1,
+    "mask": "file",
+    "nonce": 559237,
+    "pace": 0,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "network-gap",
+    "job": 1,
+    "mask": "tcp",
+    "nonce": 637378,
+    "pace": 0,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "weak",
+    "job": 1,
+    "mask": "",
+    "nonce": 962005,
+    "pace": 0,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "blind",
+    "job": 1,
+    "mask": "",
+    "nonce": 743242,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "normal",
+    "job": 1,
+    "mask": "",
+    "nonce": 273349,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "quiet",
+    "job": 1,
+    "mask": "",
+    "nonce": 891261,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "bad-result",
+    "job": 1,
+    "mask": "",
+    "nonce": 610938,
+    "pace": 0,
+    "target": 1,
+    "truth": "other"
+  },
+  {
+    "app": "queue",
+    "case": "worker-exit",
+    "job": 1,
+    "mask": "",
+    "nonce": 659805,
+    "pace": 0,
+    "target": 1,
+    "truth": "exit"
+  },
+  {
+    "app": "queue",
+    "case": "slow",
+    "job": 1,
+    "mask": "",
+    "nonce": 322617,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "long-peer",
+    "job": 1,
+    "mask": "",
+    "nonce": 601690,
+    "pace": 0,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "late-gap",
+    "job": 1,
+    "mask": "tcp",
+    "nonce": 133111,
+    "pace": 0,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "stale-warning",
+    "job": 1,
+    "mask": "",
+    "nonce": 868034,
+    "pace": 0,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "false-warning",
+    "job": 1,
+    "mask": "",
+    "nonce": 568490,
+    "pace": 0,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "mixed",
+    "job": 1,
+    "mask": "",
+    "nonce": 509064,
+    "pace": 0,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "unbound",
+    "job": 2,
+    "mask": "",
+    "nonce": 274343,
+    "pace": 2,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "worker-exit",
+    "job": 2,
+    "mask": "",
+    "nonce": 406566,
+    "pace": 2,
+    "target": 0,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "weak",
+    "job": 2,
+    "mask": "",
+    "nonce": 453244,
+    "pace": 2,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "bad-blind",
+    "job": 2,
+    "mask": "",
+    "nonce": 402709,
+    "pace": 2,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "http",
+    "case": "file-gap",
+    "job": 2,
+    "mask": "file",
+    "nonce": 721592,
+    "pace": 2,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "slow",
+    "job": 2,
+    "mask": "",
+    "nonce": 720764,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "network-gap",
+    "job": 2,
+    "mask": "tcp",
+    "nonce": 390218,
+    "pace": 2,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "ceiling",
+    "job": 2,
+    "mask": "",
+    "nonce": 630640,
+    "pace": 2,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "exit-gap",
+    "job": 2,
+    "mask": "",
+    "nonce": 845441,
+    "pace": 2,
+    "target": 1,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "normal",
+    "job": 2,
+    "mask": "",
+    "nonce": 218429,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "cached-ok",
+    "job": 2,
+    "mask": "",
+    "nonce": 418851,
+    "pace": 2,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "concurrent",
+    "job": 2,
+    "mask": "",
+    "nonce": 97394,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "long-peer",
+    "job": 2,
+    "mask": "",
+    "nonce": 98934,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "bad-result",
+    "job": 2,
+    "mask": "",
+    "nonce": 973811,
+    "pace": 2,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "http",
+    "case": "quiet",
+    "job": 2,
+    "mask": "",
+    "nonce": 785809,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "late-gap",
+    "job": 2,
+    "mask": "tcp",
+    "nonce": 536708,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "mixed",
+    "job": 2,
+    "mask": "",
+    "nonce": 433915,
+    "pace": 2,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "stale-warning",
+    "job": 2,
+    "mask": "",
+    "nonce": 482652,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "blind",
+    "job": 2,
+    "mask": "",
+    "nonce": 211326,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "false-warning",
+    "job": 2,
+    "mask": "",
+    "nonce": 228058,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "unrelated",
+    "job": 2,
+    "mask": "",
+    "nonce": 473554,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "expired",
+    "job": 2,
+    "mask": "",
+    "nonce": 427252,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "unbound",
+    "job": 3,
+    "mask": "",
+    "nonce": 735408,
+    "pace": 2,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "cached-ok",
+    "job": 3,
+    "mask": "",
+    "nonce": 691905,
+    "pace": 2,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "blind",
+    "job": 3,
+    "mask": "",
+    "nonce": 45050,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "false-warning",
+    "job": 3,
+    "mask": "",
+    "nonce": 109085,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "weak",
+    "job": 3,
+    "mask": "",
+    "nonce": 321906,
+    "pace": 2,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "network-gap",
+    "job": 3,
+    "mask": "tcp",
+    "nonce": 429291,
+    "pace": 2,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "slow",
+    "job": 3,
+    "mask": "",
+    "nonce": 108355,
+    "pace": 2,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "mixed",
+    "job": 3,
+    "mask": "",
+    "nonce": 870384,
+    "pace": 2,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "concurrent",
+    "job": 3,
+    "mask": "",
+    "nonce": 877969,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "stale-warning",
+    "job": 3,
+    "mask": "",
+    "nonce": 379133,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "ceiling",
+    "job": 3,
+    "mask": "",
+    "nonce": 643634,
+    "pace": 2,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "normal",
+    "job": 3,
+    "mask": "",
+    "nonce": 382862,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "expired",
+    "job": 3,
+    "mask": "",
+    "nonce": 737151,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "long-peer",
+    "job": 3,
+    "mask": "",
+    "nonce": 659704,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "quiet",
+    "job": 3,
+    "mask": "",
+    "nonce": 389952,
+    "pace": 2,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "file-gap",
+    "job": 3,
+    "mask": "file",
+    "nonce": 796344,
+    "pace": 2,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "unrelated",
+    "job": 3,
+    "mask": "",
+    "nonce": 734943,
+    "pace": 2,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "bad-result",
+    "job": 3,
+    "mask": "",
+    "nonce": 345915,
+    "pace": 2,
+    "target": 1,
+    "truth": "other"
+  },
+  {
+    "app": "queue",
+    "case": "late-gap",
+    "job": 3,
+    "mask": "tcp",
+    "nonce": 857393,
+    "pace": 2,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "worker-exit",
+    "job": 3,
+    "mask": "",
+    "nonce": 553008,
+    "pace": 2,
+    "target": 0,
+    "truth": "exit"
+  },
+  {
+    "app": "queue",
+    "case": "bad-blind",
+    "job": 3,
+    "mask": "",
+    "nonce": 996681,
+    "pace": 2,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "queue",
+    "case": "exit-gap",
+    "job": 3,
+    "mask": "",
+    "nonce": 857555,
+    "pace": 2,
+    "target": 0,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "long-peer",
+    "job": 4,
+    "mask": "",
+    "nonce": 664168,
+    "pace": 5,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "quiet",
+    "job": 4,
+    "mask": "",
+    "nonce": 944235,
+    "pace": 5,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "unrelated",
+    "job": 4,
+    "mask": "",
+    "nonce": 354439,
+    "pace": 5,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "ceiling",
+    "job": 4,
+    "mask": "",
+    "nonce": 492507,
+    "pace": 5,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "concurrent",
+    "job": 4,
+    "mask": "",
+    "nonce": 469205,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "blind",
+    "job": 4,
+    "mask": "",
+    "nonce": 296375,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "bad-blind",
+    "job": 4,
+    "mask": "",
+    "nonce": 324390,
+    "pace": 5,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "http",
+    "case": "stale-warning",
+    "job": 4,
+    "mask": "",
+    "nonce": 911255,
+    "pace": 5,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "unbound",
+    "job": 4,
+    "mask": "",
+    "nonce": 292875,
+    "pace": 5,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "false-warning",
+    "job": 4,
+    "mask": "",
+    "nonce": 832546,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "exit-gap",
+    "job": 4,
+    "mask": "",
+    "nonce": 44091,
+    "pace": 5,
+    "target": 0,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "expired",
+    "job": 4,
+    "mask": "",
+    "nonce": 501853,
+    "pace": 5,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "worker-exit",
+    "job": 4,
+    "mask": "",
+    "nonce": 485082,
+    "pace": 5,
+    "target": 0,
+    "truth": "exit"
+  },
+  {
+    "app": "http",
+    "case": "normal",
+    "job": 4,
+    "mask": "",
+    "nonce": 570975,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "late-gap",
+    "job": 4,
+    "mask": "tcp",
+    "nonce": 838117,
+    "pace": 5,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "http",
+    "case": "weak",
+    "job": 4,
+    "mask": "",
+    "nonce": 221508,
+    "pace": 5,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "network-gap",
+    "job": 4,
+    "mask": "tcp",
+    "nonce": 879176,
+    "pace": 5,
+    "target": 0,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "cached-ok",
+    "job": 4,
+    "mask": "",
+    "nonce": 657521,
+    "pace": 5,
+    "target": 0,
+    "truth": "refused"
+  },
+  {
+    "app": "http",
+    "case": "slow",
+    "job": 4,
+    "mask": "",
+    "nonce": 355929,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "http",
+    "case": "bad-result",
+    "job": 4,
+    "mask": "",
+    "nonce": 218631,
+    "pace": 5,
+    "target": 0,
+    "truth": "other"
+  },
+  {
+    "app": "http",
+    "case": "mixed",
+    "job": 4,
+    "mask": "",
+    "nonce": 181111,
+    "pace": 5,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "http",
+    "case": "file-gap",
+    "job": 4,
+    "mask": "file",
+    "nonce": 665504,
+    "pace": 5,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "false-warning",
+    "job": 5,
+    "mask": "",
+    "nonce": 131930,
+    "pace": 5,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "unrelated",
+    "job": 5,
+    "mask": "",
+    "nonce": 978606,
+    "pace": 5,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "bad-blind",
+    "job": 5,
+    "mask": "",
+    "nonce": 533314,
+    "pace": 5,
+    "target": 1,
+    "truth": "other"
+  },
+  {
+    "app": "queue",
+    "case": "normal",
+    "job": 5,
+    "mask": "",
+    "nonce": 308594,
+    "pace": 5,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "network-gap",
+    "job": 5,
+    "mask": "tcp",
+    "nonce": 898053,
+    "pace": 5,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "unbound",
+    "job": 5,
+    "mask": "",
+    "nonce": 712825,
+    "pace": 5,
+    "target": 0,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "quiet",
+    "job": 5,
+    "mask": "",
+    "nonce": 803417,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "mixed",
+    "job": 5,
+    "mask": "",
+    "nonce": 189964,
+    "pace": 5,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "ceiling",
+    "job": 5,
+    "mask": "",
+    "nonce": 647595,
+    "pace": 5,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "long-peer",
+    "job": 5,
+    "mask": "",
+    "nonce": 451070,
+    "pace": 5,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "cached-ok",
+    "job": 5,
+    "mask": "",
+    "nonce": 474798,
+    "pace": 5,
+    "target": 1,
+    "truth": "refused"
+  },
+  {
+    "app": "queue",
+    "case": "blind",
+    "job": 5,
+    "mask": "",
+    "nonce": 384186,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "bad-result",
+    "job": 5,
+    "mask": "",
+    "nonce": 499792,
+    "pace": 5,
+    "target": 1,
+    "truth": "other"
+  },
+  {
+    "app": "queue",
+    "case": "stale-warning",
+    "job": 5,
+    "mask": "",
+    "nonce": 743886,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "file-gap",
+    "job": 5,
+    "mask": "file",
+    "nonce": 453611,
+    "pace": 5,
+    "target": 1,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "expired",
+    "job": 5,
+    "mask": "",
+    "nonce": 808913,
+    "pace": 5,
+    "target": 0,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "exit-gap",
+    "job": 5,
+    "mask": "",
+    "nonce": 292353,
+    "pace": 5,
+    "target": 1,
+    "truth": "exit"
+  },
+  {
+    "app": "queue",
+    "case": "slow",
+    "job": 5,
+    "mask": "",
+    "nonce": 563058,
+    "pace": 5,
+    "target": 1,
+    "truth": "healthy"
+  },
+  {
+    "app": "queue",
+    "case": "late-gap",
+    "job": 5,
+    "mask": "tcp",
+    "nonce": 500655,
+    "pace": 5,
+    "target": 1,
+    "truth": "delay"
+  },
+  {
+    "app": "queue",
+    "case": "worker-exit",
+    "job": 5,
+    "mask": "",
+    "nonce": 473648,
+    "pace": 5,
+    "target": 1,
+    "truth": "exit"
+  },
+  {
+    "app": "queue",
+    "case": "weak",
+    "job": 5,
+    "mask": "",
+    "nonce": 306010,
+    "pace": 5,
+    "target": 0,
+    "truth": "quota"
+  },
+  {
+    "app": "queue",
+    "case": "concurrent",
+    "job": 5,
+    "mask": "",
+    "nonce": 312586,
+    "pace": 5,
+    "target": 0,
+    "truth": "healthy"
+  }
+]
